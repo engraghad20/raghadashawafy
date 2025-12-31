@@ -91,7 +91,7 @@ const Hero = () => {
           </motion.h2>
 
           {/* Description */}
-          <motion.p variants={itemVariants} className="text-primary-foreground/80 text-base md:text-lg max-w-2xl mx-auto mb-10 leading-relaxed">
+          <motion.p variants={itemVariants} className="text-base md:text-lg max-w-2xl mx-auto mb-10 leading-relaxed text-blue-300">
             {t('hero.description')}
           </motion.p>
 
