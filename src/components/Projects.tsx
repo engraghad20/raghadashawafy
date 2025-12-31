@@ -1,0 +1,192 @@
+import { motion, useInView } from 'framer-motion';
+import type { Variants } from 'framer-motion';
+import { useRef } from 'react';
+import { ExternalLink, Github } from 'lucide-react';
+import { useLanguage } from '@/contexts/LanguageContext';
+
+import dataAutomationImg from '@/assets/projects/data-automation-excel.jpeg';
+import arabicSignImg from '@/assets/projects/arabic-sign-language.jpeg';
+import luxuryFrontendImg from '@/assets/projects/raghad-luxury-frontend.jpeg';
+import luxuryFullstackImg from '@/assets/projects/raghad-luxury-fullstack.jpeg';
+import studentDataImg from '@/assets/projects/student-data-analysis.jpeg';
+import xoGameImg from '@/assets/projects/xo-game.jpeg';
+
+const Projects = () => {
+  const { t, isRTL } = useLanguage();
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: '-100px' });
+
+  const projects = [
+    {
+      title: isRTL
+        ? 'أتمتة البيانات المتقدمة والتقارير الاستراتيجية'
+        : 'Advanced Data Automation & Strategic Reporting',
+      description: isRTL
+        ? 'لوحة معلومات Excel آلية لتحليل مؤشرات الأداء الرئيسية للمبيعات بالتجزئة في الوقت الفعلي، مما قلل وقت إعداد التقارير بنسبة تزيد عن 90%.'
+        : 'Automated Excel dashboard for real-time KPI analysis of retail sales, reducing reporting time by over 90%.',
+      image: dataAutomationImg,
+      github: 'https://github.com/engraghad20/Advanced-Data-Automation-Strategic-Reporting.git',
+      skills: ['Excel Automation', 'KPI Reporting', 'Data Analysis'],
+    },
+    {
+      title: isRTL
+        ? 'التعرف على لغة الإشارة العربية بالذكاء الاصطناعي'
+        : 'Arabic Sign Language Recognition – AI Project',
+      description: isRTL
+        ? 'نموذج تعلم آلي باستخدام رؤية الحاسوب للتعرف على حروف لغة الإشارة العربية، لدعم حلول الوصول الشامل.'
+        : 'Built a machine learning model using computer vision to recognize Arabic sign language letters, supporting accessibility solutions.',
+      image: arabicSignImg,
+      github: 'https://github.com/engraghad20/Arabic-Sign-language.git',
+      skills: ['Machine Learning', 'Computer Vision', 'Data Preparation', 'Model Evaluation'],
+    },
+    {
+      title: isRTL
+        ? 'متجر رغد الفاخر – تطبيق واجهة أمامية'
+        : 'Raghad Luxury Store – Front-End Web Application',
+      description: isRTL
+        ? 'واجهة متجر إلكتروني متجاوبة مع عرض منتجات ديناميكي ووظائف السلة والتسعير الفوري.'
+        : 'Developed a responsive e-commerce front-end with dynamic product display, cart functionality, and real-time pricing.',
+      image: luxuryFrontendImg,
+      github: 'https://github.com/engraghad20/Raghade--Luxury-Store.git',
+      skills: ['Front-End Development', 'UI/UX', 'DOM Manipulation'],
+    },
+    {
+      title: isRTL
+        ? 'متجر رغد الفاخر – منصة متكاملة'
+        : 'Raghad Luxury Store – Full-Stack E-Commerce Platform',
+      description: isRTL
+        ? 'منصة تجارة إلكترونية متكاملة مع مصادقة آمنة وإدارة منتجات ديناميكية وحفظ البيانات.'
+        : 'Developed a full-stack e-commerce platform with secure authentication, dynamic product management, and data persistence.',
+      image: luxuryFullstackImg,
+      github: 'https://github.com/engraghad20/Raghad-Luxury-Store.git',
+      skills: ['Full-Stack Development', 'Authentication', 'Data Management', 'UI/UX'],
+    },
+    {
+      title: isRTL
+        ? 'تحليل بيانات الطلاب باستخدام Excel و Power BI'
+        : 'Student Data Analysis Using Excel & Power BI',
+      description: isRTL
+        ? 'تحليل بيانات مشاركة الطلاب وإنشاء لوحات معلومات تفاعلية للمقارنة بين التعليم عبر الإنترنت والتعليم الحضوري.'
+        : 'Analyzed student engagement data and built interactive dashboards to compare online and in-person learning experiences.',
+      image: studentDataImg,
+      github: 'https://github.com/engraghad20/Student-Data-Analysis.git',
+      skills: ['Power BI', 'Data Visualization', 'Excel', 'Data Analysis', 'Research & Insights'],
+    },
+    {
+      title: isRTL
+        ? 'لعبة XO التفاعلية'
+        : 'XO Web Game – Interactive Front-End Project',
+      description: isRTL
+        ? 'لعبة XO تفاعلية مع تصميم متجاوب ومنطق JavaScript وتفاعلات واجهة المستخدم.'
+        : 'Interactive XO game with responsive design, JavaScript logic, and engaging UI interactions.',
+      image: xoGameImg,
+      github: 'https://github.com/engraghad20/XO-Game-.git',
+      skills: ['JavaScript Logic', 'Responsive Design', 'UI Interaction'],
+    },
+  ];
+
+  const containerVariants: Variants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: { staggerChildren: 0.1 },
+    },
+  };
+
+  const itemVariants: Variants = {
+    hidden: { opacity: 0, y: 40 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.6 },
+    },
+  };
+
+  return (
+    <section id="projects" className="py-24 md:py-32 bg-background" ref={ref}>
+      <div className="container mx-auto px-4 md:px-6">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
+          transition={{ duration: 0.6 }}
+          className="text-center mb-16"
+        >
+          <h2 className="section-title">{t('projects.title')}</h2>
+          <p className="section-subtitle mx-auto">{t('projects.subtitle')}</p>
+        </motion.div>
+
+        <motion.div
+          variants={containerVariants}
+          initial="hidden"
+          animate={isInView ? 'visible' : 'hidden'}
+          className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-7xl mx-auto"
+        >
+          {projects.map((project, index) => (
+            <motion.div
+              key={index}
+              variants={itemVariants}
+              className="group glass-card overflow-hidden"
+            >
+              {/* Image */}
+              <a
+                href={project.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block relative aspect-video overflow-hidden"
+              >
+                <img
+                  src={project.image}
+                  alt={project.title}
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                />
+                <div className="absolute inset-0 bg-navy-deep/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                  <div className="flex gap-4">
+                    <span className="p-3 rounded-full bg-primary-foreground/20 text-primary-foreground">
+                      <Github className="w-5 h-5" />
+                    </span>
+                  </div>
+                </div>
+              </a>
+
+              {/* Content */}
+              <div className="p-6">
+                <h3 className="font-bold text-lg text-foreground mb-2 line-clamp-2">
+                  {project.title}
+                </h3>
+                <p className="text-muted-foreground text-sm mb-4 line-clamp-3">
+                  {project.description}
+                </p>
+
+                {/* Skills */}
+                <div className="flex flex-wrap gap-2 mb-4">
+                  {project.skills.slice(0, 3).map((skill) => (
+                    <span
+                      key={skill}
+                      className="px-2.5 py-1 text-xs rounded-full bg-accent/10 text-accent"
+                    >
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+
+                {/* Link */}
+                <a
+                  href={project.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-sm font-medium text-accent hover:underline"
+                >
+                  <Github className="w-4 h-4" />
+                  {t('projects.viewCode')}
+                  <ExternalLink className="w-3 h-3" />
+                </a>
+              </div>
+            </motion.div>
+          ))}
+        </motion.div>
+      </div>
+    </section>
+  );
+};
+
+export default Projects;
