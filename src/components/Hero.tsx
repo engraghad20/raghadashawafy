@@ -81,12 +81,12 @@ const Hero = () => {
           </motion.p>
 
           {/* Name */}
-          <motion.h1 variants={itemVariants} className="text-4xl md:text-6xl lg:text-7xl font-bold mb-6 text-blue-100">
+          <motion.h1 variants={itemVariants} className="text-4xl md:text-6xl font-bold mb-6 text-blue-100 lg:text-4xl">
             {t('hero.name')}
           </motion.h1>
 
           {/* Title */}
-          <motion.h2 variants={itemVariants} className="text-xl md:text-2xl text-blue-glow mb-8 font-normal lg:text-lg">
+          <motion.h2 variants={itemVariants} className="text-xl md:text-2xl text-blue-glow mb-8 font-normal lg:text-base">
             {t('hero.title')}
           </motion.h2>
 
