@@ -63,7 +63,7 @@ const Navbar = () => {
           {/* Logo */}
           <motion.a href="#home" whileHover={{
           scale: 1.02
-        }} className="text-xl font-bold md:text-[sidebar-accent-foreground] text-secondary-foreground">
+        }} className="text-xl font-bold md:text-[sidebar-accent-foreground] text-muted-foreground">
             <span className="text-accent">R</span>aghad
           </motion.a>
 
