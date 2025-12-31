@@ -96,13 +96,13 @@ const Hero = () => {
           </motion.p>
 
           {/* Social Links */}
-          <motion.div variants={itemVariants} className="flex items-center justify-center gap-4 mb-12">
-            {socialLinks.map(link => <motion.a key={link.label} href={link.href} target="_blank" rel="noopener noreferrer" className="p-3 rounded-full bg-primary-foreground/10 hover:bg-primary-foreground/20 text-primary-foreground transition-all duration-300" whileHover={{
+          <motion.div variants={itemVariants} className="flex items-center justify-center gap-4 mb-12 text-blue-300">
+            {socialLinks.map(link => <motion.a key={link.label} href={link.href} target="_blank" rel="noopener noreferrer" whileHover={{
             scale: 1.1,
             y: -2
           }} whileTap={{
             scale: 0.95
-          }} title={link.label}>
+          }} title={link.label} className="p-3 rounded-full bg-primary-foreground/10 hover:bg-primary-foreground/20 transition-all duration-300 text-blue-200">
                 <link.icon className="w-5 h-5" />
               </motion.a>)}
           </motion.div>
