@@ -44,8 +44,8 @@ const Navbar = () => {
   }];
   const handleDownloadCV = () => {
     const link = document.createElement('a');
-    link.href = '/cv/Raghad_Alshawafy_CV.png';
-    link.download = 'Raghad_Mohammed_Alshawafy_CV.png';
+    link.href = '/cv/Raghad_Alshawafy_CV.pdf';
+    link.download = 'Raghad_Mohammed_Alshawafy_CV.pdf';
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
