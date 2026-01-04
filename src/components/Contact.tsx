@@ -97,7 +97,7 @@ const Contact = () => {
                 </h3>
                 {item.href ? <a href={item.href} className="text-foreground font-medium hover:text-accent transition-colors break-all text-xs">
                     {item.value}
-                  </a> : <p className="text-foreground font-medium">{item.value}</p>}
+                  </a> : <p className="text-foreground font-medium text-xs">{item.value}</p>}
               </motion.div>)}
           </motion.div>
 
