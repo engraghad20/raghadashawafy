@@ -10,6 +10,7 @@ import luxuryFrontendImg from '@/assets/projects/raghad-luxury-frontend.jpeg';
 import luxuryFullstackImg from '@/assets/projects/raghad-luxury-fullstack.jpeg';
 import studentDataImg from '@/assets/projects/student-data-analysis.jpeg';
 import xoGameImg from '@/assets/projects/xo-game.jpeg';
+import sirajImg from '@/assets/projects/siraj-app.jpeg';
 
 const Projects = () => {
   const { t, isRTL } = useLanguage();
@@ -17,6 +18,18 @@ const Projects = () => {
   const isInView = useInView(ref, { once: true, margin: '-100px' });
 
   const projects = [
+    {
+      title: isRTL
+        ? 'سِراج | تطبيق تعليمي ذكي للأطفال'
+        : 'Siraj | Smart Educational App for Kids',
+      description: isRTL
+        ? 'منصة تعليمية تفاعلية للأطفال توظّف الذكاء الاصطناعي لتقديم تجربة تعلّم آمنة وممتعة تشمل تعليم القرآن الكريم والسيرة النبوية وألعاب تعليمية تفاعلية مع لوحة متابعة للوالدين. دوري: تطوير نموذج AI لقياس دقة الحفظ وصحة النطق لحظيًا.'
+        : 'Interactive educational platform for children using AI for a safe and engaging learning experience including Quran memorization, Prophetic biography, interactive games, and a parent dashboard. My role: developing an AI model for real-time memorization accuracy and pronunciation assessment.',
+      image: sirajImg,
+      github: '',
+      live: 'https://siraj-quran.vercel.app/',
+      skills: ['OpenAI Whisper', 'Speech-to-Text', 'Arabic NLP', 'AI Algorithms'],
+    },
     {
       title: isRTL
         ? 'أتمتة البيانات المتقدمة والتقارير الاستراتيجية'
@@ -129,7 +142,7 @@ const Projects = () => {
             >
               {/* Image */}
               <a
-                href={project.github}
+                href={project.live || project.github}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="block relative aspect-video overflow-hidden"
@@ -142,7 +155,7 @@ const Projects = () => {
                 <div className="absolute inset-0 bg-navy-deep/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
                   <div className="flex gap-4">
                     <span className="p-3 rounded-full bg-primary-foreground/20 text-primary-foreground">
-                      <Github className="w-5 h-5" />
+                      {project.live ? <ExternalLink className="w-5 h-5" /> : <Github className="w-5 h-5" />}
                     </span>
                   </div>
                 </div>
@@ -169,17 +182,31 @@ const Projects = () => {
                   ))}
                 </div>
 
-                {/* Link */}
-                <a
-                  href={project.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-sm font-medium text-accent hover:underline"
-                >
-                  <Github className="w-4 h-4" />
-                  {t('projects.viewCode')}
-                  <ExternalLink className="w-3 h-3" />
-                </a>
+              {/* Links */}
+                <div className="flex items-center gap-4">
+                  {project.github && (
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 text-sm font-medium text-accent hover:underline"
+                    >
+                      <Github className="w-4 h-4" />
+                      {t('projects.viewCode')}
+                    </a>
+                  )}
+                  {project.live && (
+                    <a
+                      href={project.live}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 text-sm font-medium text-accent hover:underline"
+                    >
+                      <ExternalLink className="w-4 h-4" />
+                      {t('projects.viewLive')}
+                    </a>
+                  )}
+                </div>
               </div>
             </motion.div>
           ))}
