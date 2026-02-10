@@ -142,7 +142,7 @@ const Projects = () => {
             >
               {/* Image */}
               <a
-                href={project.github}
+                href={project.live || project.github}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="block relative aspect-video overflow-hidden"
@@ -155,7 +155,7 @@ const Projects = () => {
                 <div className="absolute inset-0 bg-navy-deep/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
                   <div className="flex gap-4">
                     <span className="p-3 rounded-full bg-primary-foreground/20 text-primary-foreground">
-                      <Github className="w-5 h-5" />
+                      {project.live ? <ExternalLink className="w-5 h-5" /> : <Github className="w-5 h-5" />}
                     </span>
                   </div>
                 </div>
