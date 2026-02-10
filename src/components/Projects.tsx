@@ -182,17 +182,31 @@ const Projects = () => {
                   ))}
                 </div>
 
-                {/* Link */}
-                <a
-                  href={project.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-sm font-medium text-accent hover:underline"
-                >
-                  <Github className="w-4 h-4" />
-                  {t('projects.viewCode')}
-                  <ExternalLink className="w-3 h-3" />
-                </a>
+              {/* Links */}
+                <div className="flex items-center gap-4">
+                  {project.github && (
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 text-sm font-medium text-accent hover:underline"
+                    >
+                      <Github className="w-4 h-4" />
+                      {t('projects.viewCode')}
+                    </a>
+                  )}
+                  {project.live && (
+                    <a
+                      href={project.live}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 text-sm font-medium text-accent hover:underline"
+                    >
+                      <ExternalLink className="w-4 h-4" />
+                      {t('projects.viewLive')}
+                    </a>
+                  )}
+                </div>
               </div>
             </motion.div>
           ))}
