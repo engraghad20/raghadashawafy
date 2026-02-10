@@ -1,6 +1,6 @@
 import { motion, useInView } from 'framer-motion';
 import type { Variants } from 'framer-motion';
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { ExternalLink, Github } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 
