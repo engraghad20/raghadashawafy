@@ -1,6 +1,6 @@
 import { motion, useInView } from 'framer-motion';
 import type { Variants } from 'framer-motion';
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { ExternalLink, Github } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 
@@ -11,6 +11,28 @@ import luxuryFullstackImg from '@/assets/projects/raghad-luxury-fullstack.jpeg';
 import studentDataImg from '@/assets/projects/student-data-analysis.jpeg';
 import xoGameImg from '@/assets/projects/xo-game.jpeg';
 import sirajImg from '@/assets/projects/siraj-app.jpeg';
+
+const ExpandableDescription = ({ text }: { text: string }) => {
+  const [expanded, setExpanded] = useState(false);
+  const { isRTL } = useLanguage();
+  const isLong = text.length > 120;
+
+  return (
+    <div className="mb-4">
+      <p className={`text-muted-foreground text-sm ${!expanded && isLong ? 'line-clamp-3' : ''}`}>
+        {text}
+      </p>
+      {isLong && (
+        <button
+          onClick={() => setExpanded(!expanded)}
+          className="text-accent text-xs font-medium mt-1 hover:underline"
+        >
+          {expanded ? (isRTL ? 'أقل' : 'Show less') : (isRTL ? 'المزيد' : 'Read more')}
+        </button>
+      )}
+    </div>
+  );
+};
 
 const Projects = () => {
   const { t, isRTL } = useLanguage();
@@ -166,9 +188,7 @@ const Projects = () => {
                 <h3 className="font-bold text-lg text-foreground mb-2 line-clamp-2">
                   {project.title}
                 </h3>
-                <p className="text-muted-foreground text-sm mb-4 line-clamp-3">
-                  {project.description}
-                </p>
+                <ExpandableDescription text={project.description} />
 
                 {/* Skills */}
                 <div className="flex flex-wrap gap-2 mb-4">
