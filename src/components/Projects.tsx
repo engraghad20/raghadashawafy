@@ -166,9 +166,7 @@ const Projects = () => {
                 <h3 className="font-bold text-lg text-foreground mb-2 line-clamp-2">
                   {project.title}
                 </h3>
-                <p className="text-muted-foreground text-sm mb-4 line-clamp-3">
-                  {project.description}
-                </p>
+                <ExpandableDescription text={project.description} />
 
                 {/* Skills */}
                 <div className="flex flex-wrap gap-2 mb-4">
