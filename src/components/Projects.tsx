@@ -10,6 +10,7 @@ import luxuryFrontendImg from '@/assets/projects/raghad-luxury-frontend.jpeg';
 import luxuryFullstackImg from '@/assets/projects/raghad-luxury-fullstack.jpeg';
 import studentDataImg from '@/assets/projects/student-data-analysis.jpeg';
 import xoGameImg from '@/assets/projects/xo-game.jpeg';
+import sirajImg from '@/assets/projects/siraj-app.jpeg';
 
 const Projects = () => {
   const { t, isRTL } = useLanguage();
@@ -17,6 +18,18 @@ const Projects = () => {
   const isInView = useInView(ref, { once: true, margin: '-100px' });
 
   const projects = [
+    {
+      title: isRTL
+        ? 'سِراج | تطبيق تعليمي ذكي للأطفال'
+        : 'Siraj | Smart Educational App for Kids',
+      description: isRTL
+        ? 'منصة تعليمية تفاعلية للأطفال توظّف الذكاء الاصطناعي لتقديم تجربة تعلّم آمنة وممتعة تشمل تعليم القرآن الكريم والسيرة النبوية وألعاب تعليمية تفاعلية مع لوحة متابعة للوالدين. دوري: تطوير نموذج AI لقياس دقة الحفظ وصحة النطق لحظيًا.'
+        : 'Interactive educational platform for children using AI for a safe and engaging learning experience including Quran memorization, Prophetic biography, interactive games, and a parent dashboard. My role: developing an AI model for real-time memorization accuracy and pronunciation assessment.',
+      image: sirajImg,
+      github: '',
+      live: 'https://siraj-quran.vercel.app/',
+      skills: ['OpenAI Whisper', 'Speech-to-Text', 'Arabic NLP', 'AI Algorithms'],
+    },
     {
       title: isRTL
         ? 'أتمتة البيانات المتقدمة والتقارير الاستراتيجية'
