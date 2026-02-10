@@ -12,6 +12,28 @@ import studentDataImg from '@/assets/projects/student-data-analysis.jpeg';
 import xoGameImg from '@/assets/projects/xo-game.jpeg';
 import sirajImg from '@/assets/projects/siraj-app.jpeg';
 
+const ExpandableDescription = ({ text }: { text: string }) => {
+  const [expanded, setExpanded] = useState(false);
+  const { isRTL } = useLanguage();
+  const isLong = text.length > 120;
+
+  return (
+    <div className="mb-4">
+      <p className={`text-muted-foreground text-sm ${!expanded && isLong ? 'line-clamp-3' : ''}`}>
+        {text}
+      </p>
+      {isLong && (
+        <button
+          onClick={() => setExpanded(!expanded)}
+          className="text-accent text-xs font-medium mt-1 hover:underline"
+        >
+          {expanded ? (isRTL ? 'أقل' : 'Show less') : (isRTL ? 'المزيد' : 'Read more')}
+        </button>
+      )}
+    </div>
+  );
+};
+
 const Projects = () => {
   const { t, isRTL } = useLanguage();
   const ref = useRef(null);
