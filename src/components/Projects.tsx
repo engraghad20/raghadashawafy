@@ -55,6 +55,17 @@ const Projects = () => {
     },
     {
       title: isRTL
+        ? 'لوحة تحليل المبيعات والعملاء التفاعلية'
+        : 'Sales & Customer Insights Dashboard',
+      description: isRTL
+        ? 'لوحة معلومات تفاعلية شاملة لتحليل بيانات المبيعات والعملاء باستخدام Power BI، تشمل تحليل المبيعات حسب القناة ونوع العميل والمنتج والمدينة والشهر، مع مقاييس رضا العملاء وفلاتر ديناميكية متعددة للحصول على رؤى استراتيجية دقيقة.'
+        : 'Comprehensive interactive dashboard for analyzing sales and customer data using Power BI, featuring sales analysis by channel, customer type, product, city, and month, with customer satisfaction metrics and dynamic filters for precise strategic insights.',
+      image: salesDashboardImg,
+      github: 'https://github.com/engraghad20/Sales-Customer-Insights-Dashboard.git',
+      skills: ['Power BI', 'Data Visualization', 'Data Analysis', 'Business Intelligence'],
+    },
+    {
+      title: isRTL
         ? 'أتمتة البيانات المتقدمة والتقارير الاستراتيجية'
         : 'Advanced Data Automation & Strategic Reporting',
       description: isRTL
