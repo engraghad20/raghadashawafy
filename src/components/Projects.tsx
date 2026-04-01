@@ -11,6 +11,7 @@ import luxuryFullstackImg from '@/assets/projects/raghad-luxury-fullstack.jpeg';
 import studentDataImg from '@/assets/projects/student-data-analysis.jpeg';
 import xoGameImg from '@/assets/projects/xo-game.jpeg';
 import sirajImg from '@/assets/projects/siraj-app.jpeg';
+import salesDashboardImg from '@/assets/projects/sales-dashboard.jpeg';
 
 const ExpandableDescription = ({ text }: { text: string }) => {
   const [expanded, setExpanded] = useState(false);
