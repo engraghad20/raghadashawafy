@@ -11,6 +11,7 @@ import luxuryFullstackImg from '@/assets/projects/raghad-luxury-fullstack.jpeg';
 import studentDataImg from '@/assets/projects/student-data-analysis.jpeg';
 import xoGameImg from '@/assets/projects/xo-game.jpeg';
 import sirajImg from '@/assets/projects/siraj-app.jpeg';
+import salesDashboardImg from '@/assets/projects/sales-dashboard.jpeg';
 
 const ExpandableDescription = ({ text }: { text: string }) => {
   const [expanded, setExpanded] = useState(false);
@@ -51,6 +52,17 @@ const Projects = () => {
       github: '',
       live: 'https://siraj-quran.vercel.app/',
       skills: ['OpenAI Whisper', 'Speech-to-Text', 'Arabic NLP', 'AI Algorithms'],
+    },
+    {
+      title: isRTL
+        ? 'لوحة تحليل المبيعات والعملاء التفاعلية'
+        : 'Sales & Customer Insights Dashboard',
+      description: isRTL
+        ? 'لوحة معلومات تفاعلية شاملة لتحليل بيانات المبيعات والعملاء باستخدام Power BI، تشمل تحليل المبيعات حسب القناة ونوع العميل والمنتج والمدينة والشهر، مع مقاييس رضا العملاء وفلاتر ديناميكية متعددة للحصول على رؤى استراتيجية دقيقة.'
+        : 'Comprehensive interactive dashboard for analyzing sales and customer data using Power BI, featuring sales analysis by channel, customer type, product, city, and month, with customer satisfaction metrics and dynamic filters for precise strategic insights.',
+      image: salesDashboardImg,
+      github: 'https://github.com/engraghad20/Sales-Customer-Insights-Dashboard.git',
+      skills: ['Power BI', 'Data Visualization', 'Data Analysis', 'Business Intelligence'],
     },
     {
       title: isRTL
