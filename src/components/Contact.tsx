@@ -31,7 +31,7 @@ const Contact = () => {
   const socialLinks = [{
     icon: Linkedin,
     label: 'LinkedIn',
-    href: 'https://www.linkedin.com/in/raghad-alshawafy'
+    href: 'https://www.linkedin.com/in/raghad-alshawafy/'
   }, {
     icon: Github,
     label: 'GitHub',
