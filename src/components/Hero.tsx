@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { ArrowDown, Github, Linkedin, Twitter, Mail } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
+import Particles from './Particles';
 import type { Variants } from 'framer-motion';
 const Hero = () => {
   const {
@@ -51,7 +52,21 @@ const Hero = () => {
   return <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden">
       {/* Background Gradient */}
       <div className="absolute inset-0 gradient-hero" />
-      
+
+      {/* Particle Layer (behind content, above gradient) */}
+      <div className="absolute inset-0 pointer-events-none opacity-70">
+        <Particles
+          particleColors={["#ffffff", "#00d4ff", "#7afcff"]}
+          particleCount={200}
+          particleSpread={11}
+          speed={0.1}
+          particleBaseSize={90}
+          sizeRandomness={1}
+          alphaParticles={true}
+          disableRotation={false}
+        />
+      </div>
+
       {/* Animated Background Elements */}
       <div className="absolute inset-0 overflow-hidden">
         <motion.div className="absolute top-1/4 left-1/4 w-96 h-96 bg-blue-accent/10 rounded-full blur-3xl" animate={{
