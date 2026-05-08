@@ -7,6 +7,7 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import hashPlusFullstack from '@/assets/certificates/hash-plus-fullstack.jpg';
 import hashPlusAI from '@/assets/certificates/hash-plus-ai.jpg';
 import hashPlusData from '@/assets/certificates/hash-plus-data.jpg';
+import oracleAIFoundations from '@/assets/certificates/oracle-ai-foundations.jpg';
 
 const Certificates = () => {
   const { t, isRTL } = useLanguage();
@@ -16,6 +17,15 @@ const Certificates = () => {
 
   // Certificates ordered from newest to oldest
   const certificates = [
+    {
+      id: 'oracle-ai-foundations',
+      title: isRTL
+        ? 'Oracle Cloud Infrastructure 2025 - شهادة معتمد في أساسيات الذكاء الاصطناعي'
+        : 'Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate',
+      issuer: 'Oracle University',
+      date: '05/2026',
+      image: oracleAIFoundations,
+    },
     {
       id: 'hash-plus-fullstack',
       title: isRTL
