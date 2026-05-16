@@ -44,6 +44,17 @@ const Projects = () => {
   const projects = [
     {
       title: isRTL
+        ? 'Raghad Vision AI | كشك الوصول الشامل بالذكاء الاصطناعي'
+        : 'Raghad Vision AI | Universal Accessibility Kiosk',
+      description: isRTL
+        ? 'نموذج أولي لكشك وصول شامل مدعوم بالذكاء الاصطناعي يُمكّن مجتمع الصم وضعاف السمع من إنجاز معاملات المستشفيات والبنوك باستقلالية. يوفر ترجمة فورية من إيماءات اليد إلى الصوت بدقة تصل إلى 96%، وتحليلات بصرية ثنائية اللغة من الكلام إلى البطاقات.'
+        : 'An AI-powered universal accessibility kiosk prototype designed to empower the Deaf and Hard-of-Hearing community to independently complete hospital and bank transactions. Features real-time hand gesture-to-audio translation (up to 96% confidence) and speech-to-visual bilingual card analytics.',
+      image: raghadVisionAIImg,
+      github: 'https://github.com/engraghad20/fluent-gesture-ai.git',
+      skills: ['Python', 'Computer Vision', 'NLP', 'AI'],
+    },
+    {
+      title: isRTL
         ? 'سِراج | تطبيق تعليمي ذكي للأطفال'
         : 'Siraj | Smart Educational App for Kids',
       description: isRTL
