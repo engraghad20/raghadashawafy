@@ -23,8 +23,8 @@ const translations: Record<Language, Record<string, string>> = {
     // Hero
     'hero.greeting': 'Hello, I\'m',
     'hero.name': 'Raghad Mohammed Alshawafy',
-    'hero.title': 'Full-Stack Developer | Data Analyst | AI',
-    'hero.description': 'I work on developing comprehensive web platforms, interactive dashboards, and data-driven solutions, with an advanced interest in Artificial Intelligence.',
+    'hero.title': 'AI Engineer | Data Analytics',
+    'hero.description': 'I build intelligent and data-driven solutions by combining AI engineering with analytical thinking to transform data into meaningful insights and scalable systems.\n\nWith a strong foundation in data analytics and applied AI, I focus on developing efficient workflows, extracting valuable insights, and creating impactful solutions that bridge technology, business needs, and real-world applications.\n\nMy goal is to continuously grow in Artificial Intelligence and Data Analytics while building solutions that create measurable value and meaningful impact.',
     'hero.cta': 'View My Work',
     
     // About
