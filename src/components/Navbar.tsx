@@ -43,12 +43,20 @@ const Navbar = () => {
     href: '#contact'
   }];
   const handleDownloadCV = () => {
-    const link = document.createElement('a');
-    link.href = '/cv/Raghad_Alshawafy_CV.pdf';
-    link.download = 'Raghad_Mohammed_Alshawafy_CV.pdf';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
+    const files = [
+      { href: '/cv/Raghad_Alshawafy_CV.pdf', name: 'Raghad_Mohammed_Alshawafy_CV.pdf' },
+      { href: '/cv/Raghad_Alshawafy_CV.jpg', name: 'Raghad_Mohammed_Alshawafy_CV.jpg' },
+    ];
+    files.forEach((file, idx) => {
+      setTimeout(() => {
+        const link = document.createElement('a');
+        link.href = file.href;
+        link.download = file.name;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      }, idx * 400);
+    });
   };
   return <motion.nav initial={{
     y: -100
