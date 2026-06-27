@@ -24,13 +24,13 @@ const translations: Record<Language, Record<string, string>> = {
     'hero.greeting': 'Hello, I\'m',
     'hero.name': 'Raghad Mohammed Alshawafy',
     'hero.title': 'AI Engineer | Data Analytics',
-    'hero.description': 'I build intelligent and data-driven solutions by combining AI engineering with analytical thinking to transform data into meaningful insights and scalable systems.\n\nWith a strong foundation in data analytics and applied AI, I focus on developing efficient workflows, extracting valuable insights, and creating impactful solutions that bridge technology, business needs, and real-world applications.\n\nMy goal is to continuously grow in Artificial Intelligence and Data Analytics while building solutions that create measurable value and meaningful impact.',
+    'hero.description': 'Building intelligent and data-driven solutions through AI, analytics, and scalable technologies.',
     'hero.cta': 'View My Work',
     
     // About
     'about.title': 'About Me',
     'about.subtitle': 'Passionate about transforming complex problems into elegant solutions',
-    'about.description': 'Full-Stack Developer & Data Analyst with a solid foundation in front-end and back-end development, business requirements analysis, and transforming complex problems into practical, scalable technical solutions. I focus on writing clean and organized code, with a deep understanding of system integration, performance optimization, and enhancing user experience. I strive to build a career based on continuous learning and delivering impactful technical and business solutions.',
+    'about.description': 'I build intelligent and data-driven solutions by combining AI engineering with analytical thinking to transform data into meaningful insights and scalable systems.\n\nWith a strong foundation in data analytics and applied AI, I focus on developing efficient workflows, extracting valuable insights, and creating impactful solutions that bridge technology, business needs, and real-world applications.\n\nMy goal is to continuously grow in Artificial Intelligence and Data Analytics while building solutions that create measurable value and meaningful impact.',
     
     // Skills
     'skills.title': 'Skills & Expertise',
