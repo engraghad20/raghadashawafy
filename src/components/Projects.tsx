@@ -13,6 +13,7 @@ import xoGameImg from '@/assets/projects/xo-game.jpeg';
 import sirajImg from '@/assets/projects/siraj-app.jpeg';
 import salesDashboardImg from '@/assets/projects/sales-dashboard.jpeg';
 import raghadVisionAIImg from '@/assets/projects/raghad-vision-ai.jpeg';
+import muyassirAIImg from '@/assets/projects/muyassir-ai.png';
 
 const ExpandableDescription = ({ text }: { text: string }) => {
   const [expanded, setExpanded] = useState(false);
@@ -42,6 +43,17 @@ const Projects = () => {
   const isInView = useInView(ref, { once: true, margin: '-100px' });
 
   const projects = [
+    {
+      title: isRTL
+        ? 'منصة مَيْسّر الذكية | Muyassir AI Enterprise Platform'
+        : 'Muyassir AI Enterprise Platform',
+      description: isRTL
+        ? 'منصة استشارية ذكية تعتمد على نظام وكلاء متعددين (Multi-Agent System) لمساعدة الأفراد على معالجة التعقيدات المالية والإدارية والقانونية. تعمل عبر ثلاث مراحل: وكيل التصنيف (Classifier Agent) لتحليل البيانات واستخراج المتغيرات الحرجة، الوكيل المالي (Financial Engine) لحساب التدفقات النقدية ومؤشرات العجز واقتراح خطط إعادة الهيكلة، والوكيل القانوني (Legal Drafter) لصياغة الخطابات الرسمية بأسلوب نظامي دقيق.'
+        : 'An AI-powered advisory platform built on a Multi-Agent System to help individuals resolve financial, administrative, and legal complexities. It runs three sequential agents: a Classifier Agent for data structuring and critical-variable extraction, a Financial Engine for cash-flow analysis, deficit indicators, and restructuring plans, and a Legal Drafter for generating official letters to authorities in a precise, formal tone.',
+      image: muyassirAIImg,
+      github: 'https://github.com/engraghad20/muyassir-ai.git',
+      skills: ['Multi-Agent System', 'AI Agents', 'NLP', 'Financial Analysis'],
+    },
     {
       title: isRTL
         ? 'Raghad Vision AI | كشك الوصول الشامل بالذكاء الاصطناعي'
