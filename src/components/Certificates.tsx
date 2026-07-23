@@ -19,6 +19,15 @@ const Certificates = () => {
   // Certificates ordered from newest to oldest
   const certificates = [
     {
+      id: 'hash-plus-ai-agents',
+      title: isRTL
+        ? 'شهادة إتمام معسكر هندسة وكلاء الذكاء الاصطناعي'
+        : 'AI Agents Engineering Bootcamp Completion Certificate',
+      issuer: 'Hash Plus',
+      date: '07/2026',
+      image: hashPlusAIAgents,
+    },
+    {
       id: 'oracle-ai-foundations',
       title: isRTL
         ? 'Oracle Cloud Infrastructure 2025 - شهادة معتمد في أساسيات الذكاء الاصطناعي'
