@@ -1,0 +1,384 @@
+// Single source of truth: content copied verbatim from the existing portfolio.
+import dataAutomationImg from '@/assets/projects/data-automation-excel.jpeg';
+import arabicSignImg from '@/assets/projects/arabic-sign-language.jpeg';
+import luxuryFrontendImg from '@/assets/projects/raghad-luxury-frontend.jpeg';
+import luxuryFullstackImg from '@/assets/projects/raghad-luxury-fullstack.jpeg';
+import studentDataImg from '@/assets/projects/student-data-analysis.jpeg';
+import xoGameImg from '@/assets/projects/xo-game.jpeg';
+import sirajImg from '@/assets/projects/siraj-app.jpeg';
+import salesDashboardImg from '@/assets/projects/sales-dashboard.jpeg';
+import raghadVisionAIImg from '@/assets/projects/raghad-vision-ai.jpeg';
+import muyassirAIImg from '@/assets/projects/muyassir-ai.png';
+
+import hashPlusFullstack from '@/assets/certificates/hash-plus-fullstack.jpg';
+import hashPlusAI from '@/assets/certificates/hash-plus-ai.jpg';
+import hashPlusData from '@/assets/certificates/hash-plus-data.jpg';
+import oracleAIFoundations from '@/assets/certificates/oracle-ai-foundations.jpg';
+import hashPlusAIAgents from '@/assets/certificates/hash-plus-ai-agents.jpg';
+
+export type Lang = 'en' | 'ar';
+export type Bi = { en: string; ar: string };
+
+export const pick = (v: Bi, lang: Lang) => v[lang];
+
+export const profile = {
+  name: { en: 'Raghad Mohammed Alshawafy', ar: 'رغد محمد الشوافي' } as Bi,
+  role: {
+    en: 'AI Engineer | Data Analytics',
+    ar: 'مهندسة ذكاء اصطناعي | تحليل البيانات',
+  } as Bi,
+  tagline: {
+    en: 'Building intelligent and data-driven solutions through AI, analytics, and scalable technologies.',
+    ar: 'أبني حلولاً ذكية وقائمة على البيانات من خلال الجمع بين هندسة الذكاء الاصطناعي والتفكير التحليلي لتحويل البيانات إلى رؤى قيمة وأنظمة قابلة للتطوير.',
+  } as Bi,
+  location: {
+    en: 'Wadi Al-Dawasir, Saudi Arabia',
+    ar: 'وادي الدواسر، المملكة العربية السعودية',
+  } as Bi,
+  email: 'raghad.alshawafy2023@icloud.com',
+  phone: '0554068066',
+  linkedin: 'https://www.linkedin.com/in/raghad-alshawafy/',
+  github: 'https://github.com/engraghad20',
+  x: 'https://x.com/engraghad02',
+  cvPdf: '/cv/Raghad_Alshawafy_CV.pdf',
+  cvImage: '/cv/Raghad_Alshawafy_CV.jpg',
+};
+
+export const aboutParagraphs: Bi[] = [
+  {
+    en: 'I build intelligent and data-driven solutions by combining AI engineering with analytical thinking to transform data into meaningful insights and scalable systems.',
+    ar: 'أبني حلولاً ذكية وقائمة على البيانات من خلال الجمع بين هندسة الذكاء الاصطناعي والتفكير التحليلي لتحويل البيانات إلى رؤى قيمة وأنظمة قابلة للتطوير.',
+  },
+  {
+    en: 'With a strong foundation in data analytics and applied AI, I focus on developing efficient workflows, extracting valuable insights, and creating impactful solutions that bridge technology, business needs, and real-world applications.',
+    ar: 'بفضل أساس قوي في تحليل البيانات والذكاء الاصطناعي التطبيقي، أركز على تطوير سير عمل فعّالة، واستخلاص رؤى قيّمة، وإنشاء حلول مؤثرة تربط بين التقنية ومتطلبات الأعمال والتطبيقات الواقعية.',
+  },
+  {
+    en: 'My goal is to continuously grow in Artificial Intelligence and Data Analytics while building solutions that create measurable value and meaningful impact.',
+    ar: 'هدفي هو النمو المستمر في مجال الذكاء الاصطناعي وتحليل البيانات مع بناء حلول تخلق قيمة ملموسة وأثراً هادفاً.',
+  },
+];
+
+export const aboutFocus: Bi[] = [
+  { en: 'Web Development — React, Node.js, PHP', ar: 'تطوير الويب — React, Node.js, PHP' },
+  { en: 'Data Analysis — Power BI, Excel, SQL', ar: 'تحليل البيانات — Power BI, Excel, SQL' },
+  { en: 'AI & ML — Python, Computer Vision', ar: 'الذكاء الاصطناعي — Python, Computer Vision' },
+  { en: 'Performance — Optimization & Scaling', ar: 'تحسين الأداء — تحسين وتوسيع النظم' },
+];
+
+export type Project = {
+  id: string;
+  file: string;
+  title: Bi;
+  description: Bi;
+  image: string;
+  github?: string;
+  live?: string;
+  stack: string[];
+};
+
+export const projects: Project[] = [
+  {
+    id: 'muyassir-ai',
+    file: 'muyassir_ai.ts',
+    title: {
+      en: 'Muyassir AI Enterprise Platform',
+      ar: 'منصة مَيْسّر الذكية | Muyassir AI Enterprise Platform',
+    },
+    description: {
+      en: 'An AI-powered advisory platform built on a Multi-Agent System to help individuals resolve financial, administrative, and legal complexities. It runs three sequential agents: a Classifier Agent for data structuring and critical-variable extraction, a Financial Engine for cash-flow analysis, deficit indicators, and restructuring plans, and a Legal Drafter for generating official letters to authorities in a precise, formal tone.',
+      ar: 'منصة استشارية ذكية تعتمد على نظام وكلاء متعددين (Multi-Agent System) لمساعدة الأفراد على معالجة التعقيدات المالية والإدارية والقانونية. تعمل عبر ثلاث مراحل: وكيل التصنيف (Classifier Agent) لتحليل البيانات واستخراج المتغيرات الحرجة، الوكيل المالي (Financial Engine) لحساب التدفقات النقدية ومؤشرات العجز واقتراح خطط إعادة الهيكلة، والوكيل القانوني (Legal Drafter) لصياغة الخطابات الرسمية بأسلوب نظامي دقيق.',
+    },
+    image: muyassirAIImg,
+    github: 'https://github.com/engraghad20/muyassir-ai.git',
+    stack: ['Multi-Agent System', 'AI Agents', 'NLP', 'Financial Analysis'],
+  },
+  {
+    id: 'raghad-vision-ai',
+    file: 'raghad_vision_ai.py',
+    title: {
+      en: 'Raghad Vision AI | Universal Accessibility Kiosk',
+      ar: 'Raghad Vision AI | كشك الوصول الشامل بالذكاء الاصطناعي',
+    },
+    description: {
+      en: 'An AI-powered universal accessibility kiosk prototype designed to empower the Deaf and Hard-of-Hearing community to independently complete hospital and bank transactions. Features real-time hand gesture-to-audio translation (up to 96% confidence) and speech-to-visual bilingual card analytics.',
+      ar: 'نموذج أولي لكشك وصول شامل مدعوم بالذكاء الاصطناعي يُمكّن مجتمع الصم وضعاف السمع من إنجاز معاملات المستشفيات والبنوك باستقلالية. يوفر ترجمة فورية من إيماءات اليد إلى الصوت بدقة تصل إلى 96%، وتحليلات بصرية ثنائية اللغة من الكلام إلى البطاقات.',
+    },
+    image: raghadVisionAIImg,
+    github: 'https://github.com/engraghad20/fluent-gesture-ai.git',
+    stack: ['Python', 'Computer Vision', 'NLP', 'AI'],
+  },
+  {
+    id: 'siraj',
+    file: 'siraj_app.ts',
+    title: {
+      en: 'Siraj | Smart Educational App for Kids',
+      ar: 'سِراج | تطبيق تعليمي ذكي للأطفال',
+    },
+    description: {
+      en: 'Interactive educational platform for children using AI for a safe and engaging learning experience including Quran memorization, Prophetic biography, interactive games, and a parent dashboard. My role: developing an AI model for real-time memorization accuracy and pronunciation assessment.',
+      ar: 'منصة تعليمية تفاعلية للأطفال توظّف الذكاء الاصطناعي لتقديم تجربة تعلّم آمنة وممتعة تشمل تعليم القرآن الكريم والسيرة النبوية وألعاب تعليمية تفاعلية مع لوحة متابعة للوالدين. دوري: تطوير نموذج AI لقياس دقة الحفظ وصحة النطق لحظيًا.',
+    },
+    image: sirajImg,
+    live: 'https://siraj-quran.vercel.app/',
+    stack: ['OpenAI Whisper', 'Speech-to-Text', 'Arabic NLP', 'AI Algorithms'],
+  },
+  {
+    id: 'sales-dashboard',
+    file: 'sales_insights.pbix',
+    title: {
+      en: 'Sales & Customer Insights Dashboard',
+      ar: 'لوحة تحليل المبيعات والعملاء التفاعلية',
+    },
+    description: {
+      en: 'Comprehensive interactive dashboard for analyzing sales and customer data using Power BI, featuring sales analysis by channel, customer type, product, city, and month, with customer satisfaction metrics and dynamic filters for precise strategic insights.',
+      ar: 'لوحة معلومات تفاعلية شاملة لتحليل بيانات المبيعات والعملاء باستخدام Power BI، تشمل تحليل المبيعات حسب القناة ونوع العميل والمنتج والمدينة والشهر، مع مقاييس رضا العملاء وفلاتر ديناميكية متعددة للحصول على رؤى استراتيجية دقيقة.',
+    },
+    image: salesDashboardImg,
+    github: 'https://github.com/engraghad20/Sales-Customer-Insights-Dashboard.git',
+    stack: ['Power BI', 'Data Visualization', 'Data Analysis', 'Business Intelligence'],
+  },
+  {
+    id: 'data-automation',
+    file: 'data_automation.xlsx',
+    title: {
+      en: 'Advanced Data Automation & Strategic Reporting',
+      ar: 'أتمتة البيانات المتقدمة والتقارير الاستراتيجية',
+    },
+    description: {
+      en: 'Automated Excel dashboard for real-time KPI analysis of retail sales, reducing reporting time by over 90%.',
+      ar: 'لوحة معلومات Excel آلية لتحليل مؤشرات الأداء الرئيسية للمبيعات بالتجزئة في الوقت الفعلي، مما قلل وقت إعداد التقارير بنسبة تزيد عن 90%.',
+    },
+    image: dataAutomationImg,
+    github: 'https://github.com/engraghad20/Advanced-Data-Automation-Strategic-Reporting.git',
+    stack: ['Excel Automation', 'KPI Reporting', 'Data Analysis'],
+  },
+  {
+    id: 'arabic-sign-language',
+    file: 'arabic_sign_language.py',
+    title: {
+      en: 'Arabic Sign Language Recognition – AI Project',
+      ar: 'التعرف على لغة الإشارة العربية بالذكاء الاصطناعي',
+    },
+    description: {
+      en: 'Built a machine learning model using computer vision to recognize Arabic sign language letters, supporting accessibility solutions.',
+      ar: 'نموذج تعلم آلي باستخدام رؤية الحاسوب للتعرف على حروف لغة الإشارة العربية، لدعم حلول الوصول الشامل.',
+    },
+    image: arabicSignImg,
+    github: 'https://github.com/engraghad20/Arabic-Sign-language.git',
+    stack: ['Machine Learning', 'Computer Vision', 'Data Preparation', 'Model Evaluation'],
+  },
+  {
+    id: 'luxury-frontend',
+    file: 'luxury_store_frontend.tsx',
+    title: {
+      en: 'Raghad Luxury Store – Front-End Web Application',
+      ar: 'متجر رغد الفاخر – تطبيق واجهة أمامية',
+    },
+    description: {
+      en: 'Developed a responsive e-commerce front-end with dynamic product display, cart functionality, and real-time pricing.',
+      ar: 'واجهة متجر إلكتروني متجاوبة مع عرض منتجات ديناميكي ووظائف السلة والتسعير الفوري.',
+    },
+    image: luxuryFrontendImg,
+    github: 'https://github.com/engraghad20/Raghade--Luxury-Store.git',
+    stack: ['Front-End Development', 'UI/UX', 'DOM Manipulation'],
+  },
+  {
+    id: 'luxury-fullstack',
+    file: 'luxury_store_fullstack.ts',
+    title: {
+      en: 'Raghad Luxury Store – Full-Stack E-Commerce Platform',
+      ar: 'متجر رغد الفاخر – منصة متكاملة',
+    },
+    description: {
+      en: 'Developed a full-stack e-commerce platform with secure authentication, dynamic product management, and data persistence.',
+      ar: 'منصة تجارة إلكترونية متكاملة مع مصادقة آمنة وإدارة منتجات ديناميكية وحفظ البيانات.',
+    },
+    image: luxuryFullstackImg,
+    github: 'https://github.com/engraghad20/Raghad-Luxury-Store.git',
+    stack: ['Full-Stack Development', 'Authentication', 'Data Management', 'UI/UX'],
+  },
+  {
+    id: 'student-data',
+    file: 'student_data_analysis.pbix',
+    title: {
+      en: 'Student Data Analysis Using Excel & Power BI',
+      ar: 'تحليل بيانات الطلاب باستخدام Excel و Power BI',
+    },
+    description: {
+      en: 'Analyzed student engagement data and built interactive dashboards to compare online and in-person learning experiences.',
+      ar: 'تحليل بيانات مشاركة الطلاب وإنشاء لوحات معلومات تفاعلية للمقارنة بين التعليم عبر الإنترنت والتعليم الحضوري.',
+    },
+    image: studentDataImg,
+    github: 'https://github.com/engraghad20/Student-Data-Analysis.git',
+    stack: ['Power BI', 'Data Visualization', 'Excel', 'Data Analysis', 'Research & Insights'],
+  },
+  {
+    id: 'xo-game',
+    file: 'xo_game.js',
+    title: {
+      en: 'XO Web Game – Interactive Front-End Project',
+      ar: 'لعبة XO التفاعلية',
+    },
+    description: {
+      en: 'Interactive XO game with responsive design, JavaScript logic, and engaging UI interactions.',
+      ar: 'لعبة XO تفاعلية مع تصميم متجاوب ومنطق JavaScript وتفاعلات واجهة المستخدم.',
+    },
+    image: xoGameImg,
+    github: 'https://github.com/engraghad20/XO-Game-.git',
+    stack: ['JavaScript Logic', 'Responsive Design', 'UI Interaction'],
+  },
+];
+
+export type SkillFile = {
+  id: string;
+  file: string;
+  label: string;
+  items: string[];
+  relatedProjects: string[];
+};
+
+export const skillFiles: SkillFile[] = [
+  {
+    id: 'python',
+    file: 'Python.py',
+    label: 'Python',
+    items: ['Python', 'Anaconda', 'NumPy', 'Pandas', 'Matplotlib', 'Seaborn', 'Data Cleaning'],
+    relatedProjects: ['raghad-vision-ai', 'arabic-sign-language', 'muyassir-ai'],
+  },
+  {
+    id: 'ai',
+    file: 'AI.py',
+    label: 'AI & Machine Learning',
+    items: ['Machine Learning', 'Computer Vision', 'NLP', 'AI Agents', 'Multi-Agent System', 'OpenAI Whisper', 'Speech-to-Text', 'Model Evaluation'],
+    relatedProjects: ['muyassir-ai', 'raghad-vision-ai', 'siraj', 'arabic-sign-language'],
+  },
+  {
+    id: 'react',
+    file: 'React.tsx',
+    label: 'React & Frontend',
+    items: ['HTML', 'CSS', 'JavaScript', 'TypeScript', 'React.js', 'UI/UX', 'Responsive Design', 'DOM Manipulation'],
+    relatedProjects: ['luxury-frontend', 'xo-game', 'luxury-fullstack'],
+  },
+  {
+    id: 'backend',
+    file: 'Backend.ts',
+    label: 'Backend & APIs',
+    items: ['Node.js', 'Express.js', 'PHP', 'REST APIs', 'Postman', 'Authentication', 'Data Management'],
+    relatedProjects: ['luxury-fullstack'],
+  },
+  {
+    id: 'sql',
+    file: 'SQL.sql',
+    label: 'SQL & Data',
+    items: ['SQL', 'Data Analysis', 'Data Preparation', 'Business Intelligence'],
+    relatedProjects: ['sales-dashboard', 'student-data'],
+  },
+  {
+    id: 'powerbi',
+    file: 'PowerBI.pbix',
+    label: 'Power BI & Excel',
+    items: ['Power BI', 'Excel', 'Excel Automation', 'Data Visualization', 'KPI Reporting', 'Research & Insights'],
+    relatedProjects: ['sales-dashboard', 'data-automation', 'student-data'],
+  },
+  {
+    id: 'git',
+    file: 'Git.md',
+    label: 'Tooling',
+    items: ['Git', 'GitHub', 'VS Code'],
+    relatedProjects: [],
+  },
+];
+
+export const softSkills: Bi[] = [
+  { en: 'Analytical Thinking & Complex Problem Solving', ar: 'التفكير التحليلي وحل المشكلات المعقدة' },
+  { en: 'Continuous Self-Learning', ar: 'التعلم الذاتي المستمر' },
+  { en: 'Team Collaboration', ar: 'التعاون ضمن الفريق' },
+  { en: 'Time Management', ar: 'إدارة الوقت' },
+  { en: 'High Adaptability', ar: 'التكيف العالي' },
+];
+
+export type Certificate = {
+  id: string;
+  file: string;
+  title: Bi;
+  issuer: string;
+  date: string;
+  image: string;
+};
+
+// Ordered newest to oldest.
+export const certificates: Certificate[] = [
+  {
+    id: 'hash-plus-ai-agents',
+    file: 'ai_agents_bootcamp.pdf',
+    title: {
+      en: 'AI Agents Engineering Bootcamp Completion Certificate',
+      ar: 'شهادة إتمام معسكر هندسة وكلاء الذكاء الاصطناعي',
+    },
+    issuer: 'Hash Plus',
+    date: '07/2026',
+    image: hashPlusAIAgents,
+  },
+  {
+    id: 'oracle-ai-foundations',
+    file: 'oracle_ai_foundations.pdf',
+    title: {
+      en: 'Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate',
+      ar: 'Oracle Cloud Infrastructure 2025 - شهادة معتمد في أساسيات الذكاء الاصطناعي',
+    },
+    issuer: 'Oracle University',
+    date: '05/2026',
+    image: oracleAIFoundations,
+  },
+  {
+    id: 'hash-plus-fullstack',
+    file: 'fullstack_bootcamp.pdf',
+    title: {
+      en: 'Full-Stack Web Development Bootcamp Certificate',
+      ar: 'شهادة إتمام معسكر تطوير الويب Full-Stack',
+    },
+    issuer: 'Hash Plus',
+    date: '10/2025',
+    image: hashPlusFullstack,
+  },
+  {
+    id: 'hash-plus-ai',
+    file: 'ai_bootcamp_project.pdf',
+    title: {
+      en: 'AI Bootcamp Project Achievement Certificate',
+      ar: 'شهادة إنجاز مشروع معسكر الذكاء الاصطناعي',
+    },
+    issuer: 'Hash Plus',
+    date: '08/2025',
+    image: hashPlusAI,
+  },
+  {
+    id: 'hash-plus-data',
+    file: 'data_bootcamp_project.pdf',
+    title: {
+      en: 'Data Analysis Bootcamp Project Achievement Certificate',
+      ar: 'شهادة إنجاز مشروع معسكر تحليل البيانات',
+    },
+    issuer: 'Hash Plus',
+    date: '05/2025',
+    image: hashPlusData,
+  },
+];
+
+// Git-style timeline derived from the dated milestones already in the portfolio.
+export type TimelineEntry = {
+  hash: string;
+  date: string;
+  title: Bi;
+  meta: Bi;
+  refs?: string[];
+};
+
+export const timeline: TimelineEntry[] = certificates.map((c, i) => ({
+  hash: c.id.replace(/[^a-f0-9]/g, '').padEnd(7, '0').slice(0, 7),
+  date: c.date,
+  title: c.title,
+  meta: { en: c.issuer, ar: c.issuer },
+  refs: i === 0 ? ['HEAD', 'main'] : undefined,
+}));

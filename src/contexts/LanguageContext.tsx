@@ -60,7 +60,28 @@ const translations: Record<Language, Record<string, string>> = {
     // Footer
     'footer.rights': 'All Rights Reserved',
     'footer.madeWith': 'Made with passion',
+
+    // Workspace UI
+    'ws.explorer': 'Explorer',
+    'ws.pages': 'Pages',
+    'ws.search': 'Search',
+    'ws.searchPlaceholder': 'Search projects, skills, certificates...',
+    'ws.noResults': 'No results found.',
+    'ws.commands': 'Commands',
+    'ws.openReadme': 'Open README.md',
+    'ws.experience': 'Experience',
+    'ws.toggleTheme': 'Toggle theme',
+    'ws.ecosystem': 'Ecosystem',
+    'ws.appliedIn': 'Applied in',
+    'ws.issuer': 'Issuer',
+    'ws.issued': 'Issued',
+    'ws.zoomIn': 'Zoom in',
+    'ws.zoomOut': 'Zoom out',
+    'ws.reset': 'Reset zoom',
+    'ws.download': 'Download',
+    'ws.terminalInput': 'Terminal command input',
   },
+
   ar: {
     // Navigation
     'nav.home': 'الرئيسية',
@@ -111,7 +132,28 @@ const translations: Record<Language, Record<string, string>> = {
     // Footer
     'footer.rights': 'جميع الحقوق محفوظة',
     'footer.madeWith': 'صُنع بشغف',
+
+    // Workspace UI
+    'ws.explorer': 'المستكشف',
+    'ws.pages': 'الصفحات',
+    'ws.search': 'بحث',
+    'ws.searchPlaceholder': 'ابحث في المشاريع والمهارات والشهادات...',
+    'ws.noResults': 'لا توجد نتائج.',
+    'ws.commands': 'الأوامر',
+    'ws.openReadme': 'فتح README.md',
+    'ws.experience': 'الخبرات',
+    'ws.toggleTheme': 'تبديل المظهر',
+    'ws.ecosystem': 'المنظومة التقنية',
+    'ws.appliedIn': 'مُطبّقة في',
+    'ws.issuer': 'الجهة المانحة',
+    'ws.issued': 'تاريخ الإصدار',
+    'ws.zoomIn': 'تكبير',
+    'ws.zoomOut': 'تصغير',
+    'ws.reset': 'إعادة الضبط',
+    'ws.download': 'تحميل',
+    'ws.terminalInput': 'إدخال أمر الطرفية',
   },
+
 };
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
