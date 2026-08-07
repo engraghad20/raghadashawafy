@@ -132,7 +132,28 @@ const translations: Record<Language, Record<string, string>> = {
     // Footer
     'footer.rights': 'جميع الحقوق محفوظة',
     'footer.madeWith': 'صُنع بشغف',
+
+    // Workspace UI
+    'ws.explorer': 'المستكشف',
+    'ws.pages': 'الصفحات',
+    'ws.search': 'بحث',
+    'ws.searchPlaceholder': 'ابحث في المشاريع والمهارات والشهادات...',
+    'ws.noResults': 'لا توجد نتائج.',
+    'ws.commands': 'الأوامر',
+    'ws.openReadme': 'فتح README.md',
+    'ws.experience': 'الخبرات',
+    'ws.toggleTheme': 'تبديل المظهر',
+    'ws.ecosystem': 'المنظومة التقنية',
+    'ws.appliedIn': 'مُطبّقة في',
+    'ws.issuer': 'الجهة المانحة',
+    'ws.issued': 'تاريخ الإصدار',
+    'ws.zoomIn': 'تكبير',
+    'ws.zoomOut': 'تصغير',
+    'ws.reset': 'إعادة الضبط',
+    'ws.download': 'تحميل',
+    'ws.terminalInput': 'إدخال أمر الطرفية',
   },
+
 };
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
