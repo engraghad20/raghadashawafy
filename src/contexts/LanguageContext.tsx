@@ -60,7 +60,28 @@ const translations: Record<Language, Record<string, string>> = {
     // Footer
     'footer.rights': 'All Rights Reserved',
     'footer.madeWith': 'Made with passion',
+
+    // Workspace UI
+    'ws.explorer': 'Explorer',
+    'ws.pages': 'Pages',
+    'ws.search': 'Search',
+    'ws.searchPlaceholder': 'Search projects, skills, certificates...',
+    'ws.noResults': 'No results found.',
+    'ws.commands': 'Commands',
+    'ws.openReadme': 'Open README.md',
+    'ws.experience': 'Experience',
+    'ws.toggleTheme': 'Toggle theme',
+    'ws.ecosystem': 'Ecosystem',
+    'ws.appliedIn': 'Applied in',
+    'ws.issuer': 'Issuer',
+    'ws.issued': 'Issued',
+    'ws.zoomIn': 'Zoom in',
+    'ws.zoomOut': 'Zoom out',
+    'ws.reset': 'Reset zoom',
+    'ws.download': 'Download',
+    'ws.terminalInput': 'Terminal command input',
   },
+
   ar: {
     // Navigation
     'nav.home': 'الرئيسية',
