@@ -6,7 +6,6 @@ export type TabKind =
   | 'project'
   | 'skill'
   | 'certificate'
-  | 'leadership'
   | 'experience'
   | 'terminal';
 

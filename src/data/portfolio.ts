@@ -382,35 +382,3 @@ export const timeline: TimelineEntry[] = certificates.map((c, i) => ({
   meta: { en: c.issuer, ar: c.issuer },
   refs: i === 0 ? ['HEAD', 'main'] : undefined,
 }));
-
-// ─── Leadership / venture experience ───────────────────────────────────────
-export const leadership = {
-  file: 'Leadership.md',
-  role: { en: 'Co-Founder & CTO', ar: 'شريكة مؤسِّسة والمديرة التقنية' } as Bi,
-  org: 'BitToBest',
-  badge: { en: 'Startup • EdTech • AI', ar: 'شركة ناشئة • تقنية تعليمية • ذكاء اصطناعي' } as Bi,
-  tagline: { en: 'From Bit to Mastery', ar: 'من البِت إلى الإتقان' } as Bi,
-  website: 'https://www.bittobest.com/',
-  paragraphs: [
-    {
-      en: 'Co-Founder and Chief Technology Officer of BitToBest, an Arabic EdTech startup focused on helping learners master modern technology through structured roadmaps, real-world projects, and AI-powered learning experiences.',
-      ar: 'شريكة مؤسِّسة والمديرة التقنية في BitToBest، شركة ناشئة عربية في التقنية التعليمية تهدف إلى مساعدة المتعلمين على إتقان التقنيات الحديثة عبر مسارات منظمة ومشاريع واقعية وتجارب تعلّم مدعومة بالذكاء الاصطناعي.',
-    },
-    {
-      en: 'Responsible for product strategy, technical architecture, AI integration, user experience, and front-end engineering while collaborating on building and scaling the platform from the ground up.',
-      ar: 'مسؤولة عن استراتيجية المنتج والمعمارية التقنية ودمج الذكاء الاصطناعي وتجربة المستخدم وهندسة الواجهات، بالتعاون على بناء المنصة وتوسيعها من الصفر.',
-    },
-  ] as Bi[],
-  highlights: [
-    { en: 'Co-Founded an Educational Technology Startup', ar: 'المشاركة في تأسيس شركة ناشئة في التقنية التعليمية' },
-    { en: 'Led Product & Technical Strategy', ar: 'قيادة استراتيجية المنتج والاستراتيجية التقنية' },
-    { en: 'AI Integration & Intelligent Learning Experiences', ar: 'دمج الذكاء الاصطناعي وتجارب التعلّم الذكية' },
-    { en: 'Front-End Architecture & UX Engineering', ar: 'معمارية الواجهات وهندسة تجربة المستخدم' },
-    { en: 'Product Design & User Experience', ar: 'تصميم المنتج وتجربة المستخدم' },
-    { en: 'Learning Experience Design', ar: 'تصميم تجربة التعلّم' },
-    { en: 'Team Collaboration & Leadership', ar: 'التعاون وقيادة الفريق' },
-    { en: 'Roadmap Planning', ar: 'تخطيط خطة الطريق' },
-    { en: 'Platform Development', ar: 'تطوير المنصة' },
-    { en: 'Startup Mindset', ar: 'عقلية الشركات الناشئة' },
-  ] as Bi[],
-};

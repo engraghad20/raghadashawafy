@@ -14,7 +14,6 @@ const AboutView = lazy(() => import('./views/AboutView'));
 const ProjectView = lazy(() => import('./views/ProjectView'));
 const SkillView = lazy(() => import('./views/SkillView'));
 const CertificateView = lazy(() => import('./views/CertificateView'));
-const LeadershipView = lazy(() => import('./views/LeadershipView'));
 const ExperienceView = lazy(() => import('./views/ExperienceView'));
 const TerminalView = lazy(() => import('./views/TerminalView'));
 
@@ -48,8 +47,6 @@ const WorkspaceLayout = memo(() => {
         return <SkillView id={active.refId!} />;
       case 'certificate':
         return <CertificateView id={active.refId!} />;
-      case 'leadership':
-        return <LeadershipView />;
       case 'experience':
         return <ExperienceView />;
       case 'terminal':

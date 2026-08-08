@@ -3,7 +3,6 @@ import { certificates, projects, skillFiles, type Lang } from '@/data/portfolio'
 
 export const readmeTab: Tab = { id: 'readme', kind: 'readme', label: 'README.md' };
 export const aboutTab: Tab = { id: 'about', kind: 'about', label: 'about_me.ts' };
-export const leadershipTab: Tab = { id: 'leadership', kind: 'leadership', label: 'Leadership.md' };
 export const experienceTab: Tab = { id: 'experience', kind: 'experience', label: 'Experience.log' };
 export const terminalTab: Tab = { id: 'terminal', kind: 'terminal', label: 'Contact.sh' };
 
@@ -49,7 +48,6 @@ export interface SearchEntry {
 export const buildSearchIndex = (lang: Lang, labels: Record<string, string>): SearchEntry[] => [
   { tab: readmeTab, title: labels.readme, group: labels.pages, haystack: 'readme home intro overview' },
   { tab: aboutTab, title: labels.about, group: labels.pages, haystack: 'about me story bio' },
-  { tab: leadershipTab, title: labels.leadership, group: labels.pages, haystack: 'leadership cto co-founder bittobest startup edtech قيادة مؤسس' },
   { tab: experienceTab, title: labels.experience, group: labels.pages, haystack: 'experience timeline history git log' },
   { tab: terminalTab, title: labels.contact, group: labels.pages, haystack: 'contact terminal email hire collaborate' },
   ...projects.map((p) => ({

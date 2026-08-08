@@ -30,7 +30,6 @@ const CommandPalette = () => {
         readme: 'README.md',
         about: t('nav.about'),
         experience: t('ws.experience'),
-        leadership: t('ws.leadership'),
         contact: t('nav.contact'),
         pages: t('ws.pages'),
         projects: t('nav.projects'),
