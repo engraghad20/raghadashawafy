@@ -1,8 +1,8 @@
 import { memo, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronRight, FileText, FileCode2, FileBadge, Terminal, GitBranch, Search } from 'lucide-react';
+import { ChevronRight, FileText, FileCode2, FileBadge, Terminal, GitBranch, Search, Rocket } from 'lucide-react';
 import { useWorkspace } from './WorkspaceContext';
-import { aboutTab, certTab, experienceTab, projectTab, readmeTab, skillTab, terminalTab } from './tabs';
+import { aboutTab, leadershipTab, certTab, experienceTab, projectTab, readmeTab, skillTab, terminalTab } from './tabs';
 import { certificates, projects, skillFiles, type Lang } from '@/data/portfolio';
 import { useLanguage } from '@/contexts/LanguageContext';
 
@@ -168,6 +168,12 @@ const Explorer = memo(() => {
           ))}
         </Folder>
 
+        <Row
+          active={activeId === 'leadership'}
+          onClick={() => openTab(leadershipTab)}
+          icon={<Rocket className="h-3.5 w-3.5" aria-hidden />}
+          label="Leadership.md"
+        />
         <Row
           active={activeId === 'experience'}
           onClick={() => openTab(experienceTab)}
