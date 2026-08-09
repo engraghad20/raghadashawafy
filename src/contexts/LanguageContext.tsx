@@ -81,6 +81,20 @@ const translations: Record<Language, Record<string, string>> = {
     'ws.reset': 'Reset zoom',
     'ws.download': 'Download',
     'ws.terminalInput': 'Terminal command input',
+    'ws.projects': 'Projects',
+    'ws.certificates': 'Certificates',
+    'ws.skills': 'Skills',
+    'ws.contact': 'Contact',
+    'ws.featured': 'Featured work',
+    'ws.links': 'Links',
+    'ws.readAbout': 'Read about me',
+    'ws.identity': 'Identity',
+    'ws.overview': 'Overview',
+    'ws.techStack': 'Tech stack',
+    'ws.deployment': 'Links & deployment',
+    'ws.gallery': 'Preview',
+    'ws.focusAreas': 'Focus areas',
+
   },
 
   ar: {
