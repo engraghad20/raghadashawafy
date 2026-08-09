@@ -81,6 +81,20 @@ const translations: Record<Language, Record<string, string>> = {
     'ws.reset': 'Reset zoom',
     'ws.download': 'Download',
     'ws.terminalInput': 'Terminal command input',
+    'ws.projects': 'Projects',
+    'ws.certificates': 'Certificates',
+    'ws.skills': 'Skills',
+    'ws.contact': 'Contact',
+    'ws.featured': 'Featured work',
+    'ws.links': 'Links',
+    'ws.readAbout': 'Read about me',
+    'ws.identity': 'Identity',
+    'ws.overview': 'Overview',
+    'ws.techStack': 'Tech stack',
+    'ws.deployment': 'Links & deployment',
+    'ws.gallery': 'Preview',
+    'ws.focusAreas': 'Focus areas',
+
   },
 
   ar: {
@@ -154,6 +168,20 @@ const translations: Record<Language, Record<string, string>> = {
     'ws.reset': 'إعادة الضبط',
     'ws.download': 'تحميل',
     'ws.terminalInput': 'إدخال أمر الطرفية',
+    'ws.projects': 'المشاريع',
+    'ws.certificates': 'الشهادات',
+    'ws.skills': 'المهارات',
+    'ws.contact': 'التواصل',
+    'ws.featured': 'أعمال مختارة',
+    'ws.links': 'روابط',
+    'ws.readAbout': 'اقرأ نبذتي',
+    'ws.identity': 'الهوية',
+    'ws.overview': 'نظرة عامة',
+    'ws.techStack': 'التقنيات',
+    'ws.deployment': 'الروابط والنشر',
+    'ws.gallery': 'معاينة',
+    'ws.focusAreas': 'مجالات التركيز',
+
   },
 
 };

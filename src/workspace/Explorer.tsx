@@ -98,8 +98,8 @@ const Explorer = memo(() => {
 
   return (
     <nav aria-label={t('ws.explorer')} className="flex h-full flex-col">
-      <div className="flex items-center justify-between px-3 pb-3 pt-4">
-        <span className="text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
+      <div className="flex items-center justify-between px-3 pb-2.5 pt-3">
+        <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground/80">
           {t('ws.explorer')}
         </span>
       </div>
@@ -107,12 +107,13 @@ const Explorer = memo(() => {
       <button
         type="button"
         onClick={() => setPaletteOpen(true)}
-        className="mx-2 mb-3 flex items-center gap-2 rounded-lg border border-border/70 bg-secondary/40 px-2.5 py-2 text-xs text-muted-foreground transition-colors hover:border-accent/40 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="mx-2 mb-3 flex items-center gap-2 rounded-lg border border-border/60 bg-secondary/35 px-2.5 py-1.5 text-xs text-muted-foreground transition-colors duration-200 hover:border-accent/40 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         <Search className="h-3.5 w-3.5" aria-hidden />
         <span>{t('ws.search')}</span>
-        <kbd className="ms-auto rounded border border-border/80 px-1.5 py-0.5 font-mono text-[10px]">⌘K</kbd>
+        <kbd className="ms-auto rounded border border-border/70 px-1.5 py-0.5 font-mono text-[10px]">⌘K</kbd>
       </button>
+
 
       <div className="flex-1 space-y-0.5 overflow-y-auto px-2 pb-6">
         <Row
