@@ -36,12 +36,8 @@ const TrafficLights = () => (
   </div>
 );
 
-const WorkspaceLayout = memo(() => {
-  const { tabs, activeId, language: _unused } = { ...useWorkspace(), language: null } as never;
-  return <Shell />;
-});
-
 const Shell = () => {
+
   const { tabs, activeId } = useWorkspace();
   const { language } = useLanguage();
   const reduced = useReducedMotion();
