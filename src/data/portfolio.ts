@@ -386,31 +386,26 @@ export const timeline: TimelineEntry[] = certificates.map((c, i) => ({
 // ─── Leadership / venture experience ───────────────────────────────────────
 export const leadership = {
   file: 'Leadership.md',
-  role: { en: 'Co-Founder & CTO', ar: 'شريكة مؤسِّسة والمديرة التقنية' } as Bi,
+  role: 'Co-Founder & AI Engineer',
   org: 'BitToBest',
-  badge: { en: 'Startup • EdTech • AI', ar: 'شركة ناشئة • تقنية تعليمية • ذكاء اصطناعي' } as Bi,
-  tagline: { en: 'From Bit to Mastery', ar: 'من البِت إلى الإتقان' } as Bi,
+  tagline: 'From Bit to Mastery',
+  period: '2025 — Present',
   website: 'https://www.bittobest.com/',
-  paragraphs: [
-    {
-      en: 'Co-Founder and Chief Technology Officer of BitToBest, an Arabic EdTech startup focused on helping learners master modern technology through structured roadmaps, real-world projects, and AI-powered learning experiences.',
-      ar: 'شريكة مؤسِّسة والمديرة التقنية في BitToBest، شركة ناشئة عربية في التقنية التعليمية تهدف إلى مساعدة المتعلمين على إتقان التقنيات الحديثة عبر مسارات منظمة ومشاريع واقعية وتجارب تعلّم مدعومة بالذكاء الاصطناعي.',
-    },
-    {
-      en: 'Responsible for product strategy, technical architecture, AI integration, user experience, and front-end engineering while collaborating on building and scaling the platform from the ground up.',
-      ar: 'مسؤولة عن استراتيجية المنتج والمعمارية التقنية ودمج الذكاء الاصطناعي وتجربة المستخدم وهندسة الواجهات، بالتعاون على بناء المنصة وتوسيعها من الصفر.',
-    },
-  ] as Bi[],
-  highlights: [
-    { en: 'Co-Founded an Educational Technology Startup', ar: 'المشاركة في تأسيس شركة ناشئة في التقنية التعليمية' },
-    { en: 'Led Product & Technical Strategy', ar: 'قيادة استراتيجية المنتج والاستراتيجية التقنية' },
-    { en: 'AI Integration & Intelligent Learning Experiences', ar: 'دمج الذكاء الاصطناعي وتجارب التعلّم الذكية' },
-    { en: 'Front-End Architecture & UX Engineering', ar: 'معمارية الواجهات وهندسة تجربة المستخدم' },
-    { en: 'Product Design & User Experience', ar: 'تصميم المنتج وتجربة المستخدم' },
-    { en: 'Learning Experience Design', ar: 'تصميم تجربة التعلّم' },
-    { en: 'Team Collaboration & Leadership', ar: 'التعاون وقيادة الفريق' },
-    { en: 'Roadmap Planning', ar: 'تخطيط خطة الطريق' },
-    { en: 'Platform Development', ar: 'تطوير المنصة' },
-    { en: 'Startup Mindset', ar: 'عقلية الشركات الناشئة' },
-  ] as Bi[],
+  description:
+    'An Arabic educational platform that understands you! It takes you on a journey from beginner to professional, teaching modern technologies through real-world projects in an environment designed for you — completely free.',
+  founding: [
+    'Co-founded BitToBest and contributed to shaping its vision, product direction, and technical strategy from its early stages.',
+    'Contribute to building and evolving the product, from ideas and experimentation to real, usable learning experiences.',
+    'Contribute to product planning, prioritization, and technical decision-making, balancing user needs, technical feasibility, and startup goals.',
+    'Collaborate with the team to turn ideas into practical products and continuously improve the platform.',
+    'Contribute to the long-term technical and product direction of BitToBest as the startup grows.',
+  ],
+  aiEngineering: [
+    'Lead and develop the AI direction at BitToBest, translating platform and user needs into practical AI-powered solutions.',
+    'Design, develop, and integrate AI-powered features into the platform and its learning experiences.',
+    'Research, evaluate, and experiment with modern AI models, tools, frameworks, and technologies to identify practical opportunities for the product.',
+    'Translate product ideas and user needs into technical AI solutions, moving from experimentation and prototyping toward implementation and continuous improvement.',
+    "Contribute to building intelligent learning experiences and continuously evolving the platform's AI capabilities.",
+  ],
 };
+

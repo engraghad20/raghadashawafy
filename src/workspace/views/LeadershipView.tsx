@@ -1,190 +1,85 @@
 import { motion } from 'framer-motion';
-import { ArrowUpRight, Check, ExternalLink, Github, Linkedin } from 'lucide-react';
-import { leadership, pick, profile, type Lang } from '@/data/portfolio';
-import { useLanguage } from '@/contexts/LanguageContext';
-import { Surface, SectionLabel } from './primitives';
-import logo from '@/assets/ventures/bittobest-logo.png';
+import { ArrowUpRight } from 'lucide-react';
+import { leadership } from '@/data/portfolio';
+import { Surface } from './primitives';
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
 const container = {
   hidden: { opacity: 0 },
-  show: {
-    opacity: 1,
-    transition: { staggerChildren: 0.08, delayChildren: 0.04 },
-  },
+  show: { opacity: 1, transition: { staggerChildren: 0.06, delayChildren: 0.03 } },
 };
 
 const item = {
-  hidden: { opacity: 0, y: 14 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.45, ease } },
+  hidden: { opacity: 0, y: 10 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.4, ease } },
 };
 
-const LeadershipView = () => {
-  const { t, language } = useLanguage();
-  const lang = language as Lang;
+const Group = ({ label, index, items }: { label: string; index: string; items: string[] }) => (
+  <motion.section variants={item} className="min-w-0">
+    <header className="flex items-baseline gap-2 border-b border-border/60 pb-2.5">
+      <span className="font-mono text-[10px] text-muted-foreground/60">{index}</span>
+      <h3 className="font-mono text-[11px] uppercase tracking-[0.18em] text-foreground/80">{label}</h3>
+    </header>
+    <ul className="mt-4 space-y-3.5">
+      {items.map((line) => (
+        <li key={line} className="flex gap-3 text-[14.5px] leading-[1.65] text-muted-foreground">
+          <span aria-hidden className="mt-[9px] h-[3px] w-[3px] shrink-0 rounded-full bg-accent/70" />
+          <span>{line}</span>
+        </li>
+      ))}
+    </ul>
+  </motion.section>
+);
 
-  return (
-    <Surface>
-      <motion.div variants={container} initial="hidden" animate="show">
-        {/* Header */}
-        <motion.div variants={item}>
-          <p className="mb-3 font-mono text-xs text-muted-foreground">{leadership.file}</p>
-        </motion.div>
+const LeadershipView = () => (
+  <Surface>
+    <motion.div variants={container} initial="hidden" animate="show" dir="ltr" className="text-left">
+      <motion.p variants={item} className="mb-4 font-mono text-xs text-muted-foreground">
+        {leadership.file}
+      </motion.p>
 
-        <motion.div variants={item}>
-          <h1 className="text-3xl font-semibold tracking-tight text-foreground md:text-4xl">
-            {pick(leadership.role, lang)}
-          </h1>
-        </motion.div>
+      <motion.h1
+        variants={item}
+        className="text-[30px] font-semibold leading-tight tracking-tight text-foreground md:text-[40px]"
+      >
+        {leadership.role}
+      </motion.h1>
 
-        <motion.div variants={item}>
-          <p className="mt-2 text-lg font-medium text-foreground/80">{leadership.org}</p>
-        </motion.div>
-
-        <motion.div variants={item}>
-          <span className="mt-5 inline-flex items-center rounded-full border border-accent/25 bg-accent/8 px-3.5 py-1.5 font-mono text-[11px] tracking-wide text-accent backdrop-blur-sm">
-            {pick(leadership.badge, lang)}
-          </span>
-        </motion.div>
-
-        {/* Professional description */}
-        <div className="mt-10 space-y-5">
-          {leadership.paragraphs.map((p, i) => (
-            <motion.p
-              key={i}
-              variants={item}
-              className="text-[15.5px] leading-[1.7] text-muted-foreground"
-            >
-              {pick(p, lang)}
-            </motion.p>
-          ))}
-        </div>
-
-        {/* Platform card — premium Apple-inspired glassmorphism */}
-        <motion.div
-          variants={item}
-          whileHover={{ y: -5 }}
-          transition={{ duration: 0.35, ease }}
-          className="group relative mt-12 overflow-hidden rounded-3xl border border-border/60 bg-card/40 p-7 shadow-[0_20px_60px_-24px_hsl(var(--foreground)/0.12)] backdrop-blur-2xl transition-all duration-500 hover:border-accent/30 hover:shadow-[0_28px_80px_-28px_hsl(var(--accent)/0.22)] md:p-9"
+      <motion.div variants={item} className="mt-3">
+        <a
+          href={leadership.website}
+          target="_blank"
+          rel="noreferrer noopener"
+          className="group inline-flex items-baseline gap-1.5 rounded-sm text-lg font-medium text-foreground/90 underline-offset-[6px] transition-colors duration-200 hover:text-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
-          {/* Soft ambient gradient */}
-          <span
+          {leadership.org}
+          <ArrowUpRight
+            className="h-3.5 w-3.5 translate-y-[1px] text-muted-foreground transition-all duration-200 group-hover:-translate-y-0 group-hover:translate-x-0.5 group-hover:text-accent"
             aria-hidden
-            className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-accent/10 blur-[80px] transition-opacity duration-500 group-hover:opacity-80"
           />
-          <span
-            aria-hidden
-            className="pointer-events-none absolute -bottom-24 -left-24 h-56 w-56 rounded-full bg-primary/8 blur-[70px] transition-opacity duration-500 group-hover:opacity-70"
-          />
-
-          {/* Glass reflection sweep */}
-          <motion.span
-            aria-hidden
-            initial={{ x: '-140%' }}
-            animate={{ x: '140%' }}
-            transition={{ duration: 1.8, delay: 0.6, ease }}
-            className="pointer-events-none absolute inset-y-0 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-foreground/[0.07] to-transparent"
-          />
-          <span
-            aria-hidden
-            className="pointer-events-none absolute inset-y-0 -left-1/3 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-foreground/[0.05] to-transparent transition-all duration-700 group-hover:left-[110%]"
-          />
-
-          <div className="relative flex flex-col gap-6 sm:flex-row sm:items-center">
-            <div className="flex h-[72px] w-[72px] shrink-0 items-center justify-center rounded-2xl border border-border/70 bg-background/60 p-3 shadow-inner">
-              <img
-                src={logo}
-                alt="BitToBest logo"
-                loading="lazy"
-                width={72}
-                height={72}
-                className="h-full w-full object-contain"
-              />
-            </div>
-            <div className="min-w-0">
-              <p className="text-xl font-semibold tracking-tight text-foreground">{leadership.org}</p>
-              <p className="mt-1 font-mono text-xs text-muted-foreground">
-                {pick(leadership.tagline, lang)}
-              </p>
-            </div>
-            <div className="sm:ms-auto">
-              <a
-                href={leadership.website}
-                target="_blank"
-                rel="noreferrer noopener"
-                className="inline-flex items-center gap-2 rounded-xl border border-accent/30 bg-accent/8 px-5 py-2.5 text-sm font-medium text-accent transition-all duration-300 hover:-translate-y-0.5 hover:bg-accent/15 hover:shadow-[0_8px_24px_-12px_hsl(var(--accent)/0.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-              >
-                {lang === 'ar' ? 'زيارة المنصة' : 'Visit platform'}
-                <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
-              </a>
-            </div>
-          </div>
-        </motion.div>
-
-        {/* Key highlights */}
-        <motion.div variants={item} className="mt-14">
-          <SectionLabel>{lang === 'ar' ? 'أبرز المسؤوليات' : 'Key highlights'}</SectionLabel>
-          <ul className="grid gap-3 sm:grid-cols-2">
-            {leadership.highlights.map((h, i) => (
-              <motion.li
-                key={i}
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.35, delay: 0.35 + i * 0.04, ease }}
-                whileHover={{ x: 2, transition: { duration: 0.2 } }}
-                className="flex items-start gap-3 rounded-xl border border-transparent px-3 py-2.5 text-sm text-muted-foreground transition-colors duration-300 hover:border-border/60 hover:bg-secondary/30 hover:text-foreground"
-              >
-                <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent/10">
-                  <Check className="h-3 w-3 text-accent" aria-hidden />
-                </span>
-                <span>{pick(h, lang)}</span>
-              </motion.li>
-            ))}
-          </ul>
-        </motion.div>
-
-        {/* Footer context */}
-        <motion.div
-          variants={item}
-          className="mt-12 flex flex-col gap-4 border-t border-border/50 pt-6 sm:flex-row sm:items-center sm:justify-between"
-        >
-          <p className="font-mono text-[11px] text-muted-foreground/70">
-            {t('ws.experience')} · {leadership.org}
-          </p>
-          <div className="flex items-center gap-3">
-            <a
-              href={profile.linkedin}
-              target="_blank"
-              rel="noreferrer noopener"
-              aria-label="LinkedIn"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-border/60 bg-secondary/40 text-muted-foreground transition-all duration-200 hover:border-accent/40 hover:text-accent"
-            >
-              <Linkedin className="h-3.5 w-3.5" aria-hidden />
-            </a>
-            <a
-              href={profile.github}
-              target="_blank"
-              rel="noreferrer noopener"
-              aria-label="GitHub"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-border/60 bg-secondary/40 text-muted-foreground transition-all duration-200 hover:border-accent/40 hover:text-accent"
-            >
-              <Github className="h-3.5 w-3.5" aria-hidden />
-            </a>
-            <a
-              href={leadership.website}
-              target="_blank"
-              rel="noreferrer noopener"
-              aria-label={lang === 'ar' ? 'زيارة المنصة' : 'Visit platform'}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-border/60 bg-secondary/40 text-muted-foreground transition-all duration-200 hover:border-accent/40 hover:text-accent"
-            >
-              <ExternalLink className="h-3.5 w-3.5" aria-hidden />
-            </a>
-          </div>
-        </motion.div>
+          <span className="sr-only">(opens BitToBest website in a new tab)</span>
+        </a>
+        <p className="mt-1.5 font-mono text-xs text-muted-foreground">
+          {leadership.tagline} · {leadership.period}
+        </p>
       </motion.div>
-    </Surface>
-  );
-};
+
+      <motion.section variants={item} className="mt-10">
+        <h2 className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
+          {leadership.org.toUpperCase()}
+        </h2>
+        <p className="mt-3 max-w-[62ch] text-[15.5px] leading-[1.75] text-muted-foreground">
+          {leadership.description}
+        </p>
+      </motion.section>
+
+      <div className="mt-12 grid gap-10 border-t border-border/50 pt-10 md:grid-cols-2 md:gap-12">
+        <Group label="Founding & Product" index="01" items={leadership.founding} />
+        <Group label="AI Engineering" index="02" items={leadership.aiEngineering} />
+      </div>
+    </motion.div>
+  </Surface>
+);
 
 export default LeadershipView;
