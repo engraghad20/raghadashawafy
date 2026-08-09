@@ -17,7 +17,9 @@ export default {
         sans: ['Inter', 'Cairo', 'sans-serif'],
         display: ['Inter', 'Cairo', 'sans-serif'],
         arabic: ['Cairo', 'sans-serif'],
+        mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
+
       colors: {
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
