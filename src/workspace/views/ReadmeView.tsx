@@ -38,10 +38,11 @@ const ReadmeView = () => {
   const typed = useTyped(role);
 
   const stats = [
-    { value: String(projects.length), label: t('ws.projects') },
-    { value: String(certificates.length), label: t('ws.certificates') },
-    { value: String(skillFiles.length), label: t('ws.skills') },
+    { value: '10+', label: t('ws.projects') },
+    { value: '5+', label: t('ws.certificates') },
+    { value: '7+', label: t('ws.skills') },
   ];
+
 
   return (
     <Surface>
