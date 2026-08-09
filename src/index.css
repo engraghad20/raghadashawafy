@@ -69,58 +69,75 @@
   }
 
   .dark {
-    --background: 222 47% 6%;
-    --foreground: 210 40% 98%;
+    /* Obsidian / graphite desktop environment */
+    --background: 210 28% 5%;
+    --foreground: 210 24% 96%;
 
-    --card: 222 47% 9%;
-    --card-foreground: 210 40% 98%;
+    --card: 213 24% 9%;
+    --card-foreground: 210 24% 96%;
 
-    --popover: 222 47% 9%;
-    --popover-foreground: 210 40% 98%;
+    --popover: 214 26% 8%;
+    --popover-foreground: 210 24% 96%;
 
-    --primary: 217 91% 60%;
-    --primary-foreground: 222 47% 6%;
+    --primary: 219 100% 65%;
+    --primary-foreground: 213 40% 7%;
 
-    --secondary: 217 32% 17%;
-    --secondary-foreground: 210 40% 98%;
+    --secondary: 214 18% 14%;
+    --secondary-foreground: 210 24% 96%;
 
-    --muted: 217 32% 17%;
-    --muted-foreground: 215 20% 65%;
+    --muted: 214 18% 13%;
+    --muted-foreground: 213 14% 66%;
 
-    --accent: 217 91% 60%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 219 100% 65%;
+    --accent-foreground: 213 40% 7%;
 
-    --destructive: 0 63% 31%;
+    --destructive: 0 63% 42%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 217 32% 17%;
-    --input: 217 32% 17%;
-    --ring: 217 91% 60%;
+    --border: 214 14% 19%;
+    --input: 214 14% 19%;
+    --ring: 219 100% 65%;
 
-    --navy-deep: 222 47% 6%;
-    --navy-medium: 217 71% 23%;
-    --navy-light: 217 55% 45%;
-    --blue-accent: 217 91% 60%;
-    --blue-glow: 217 91% 70%;
+    --navy-deep: 210 28% 5%;
+    --navy-medium: 213 24% 9%;
+    --navy-light: 214 18% 16%;
+    --blue-accent: 219 100% 65%;
+    --blue-glow: 219 100% 76%;
 
-    --gradient-hero: linear-gradient(135deg, hsl(222 47% 6%) 0%, hsl(217 71% 15%) 50%, hsl(217 55% 25%) 100%);
-    --gradient-card: linear-gradient(145deg, hsl(222 47% 11%) 0%, hsl(222 47% 8%) 100%);
-    --gradient-accent: linear-gradient(135deg, hsl(217 91% 55%) 0%, hsl(217 91% 65%) 100%);
+    /* Ambient desktop lighting — subtle, cinematic, no neon */
+    --gradient-desktop:
+      radial-gradient(120% 90% at 12% -10%, hsl(219 60% 22% / 0.42) 0%, transparent 58%),
+      radial-gradient(90% 80% at 92% 8%, hsl(190 55% 20% / 0.26) 0%, transparent 60%),
+      radial-gradient(100% 70% at 50% 115%, hsl(219 45% 18% / 0.3) 0%, transparent 65%),
+      linear-gradient(180deg, hsl(213 26% 7%) 0%, hsl(210 28% 4.5%) 100%);
+    --gradient-hero: linear-gradient(135deg, hsl(213 26% 8%) 0%, hsl(214 22% 12%) 100%);
+    --gradient-card: linear-gradient(160deg, hsl(213 22% 11% / 0.9) 0%, hsl(213 24% 8% / 0.92) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(219 100% 62%) 0%, hsl(196 90% 62%) 100%);
 
-    --shadow-sm: 0 2px 8px -2px hsl(0 0% 0% / 0.3);
-    --shadow-md: 0 8px 24px -8px hsl(0 0% 0% / 0.4);
-    --shadow-lg: 0 16px 48px -16px hsl(0 0% 0% / 0.5);
-    --shadow-glow: 0 0 60px -10px hsl(217 91% 60% / 0.5);
+    --shadow-sm: 0 1px 2px hsl(0 0% 0% / 0.4);
+    --shadow-md: 0 12px 32px -14px hsl(0 0% 0% / 0.65);
+    --shadow-lg: 0 40px 90px -32px hsl(0 0% 0% / 0.8), 0 1px 0 hsl(0 0% 100% / 0.05) inset;
+    --shadow-dock: 0 20px 50px -20px hsl(0 0% 0% / 0.75), 0 1px 0 hsl(0 0% 100% / 0.07) inset;
+    --shadow-glow: 0 0 40px -18px hsl(219 100% 65% / 0.5);
 
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --sidebar-background: 213 24% 8%;
+    --sidebar-foreground: 213 14% 72%;
+    --sidebar-primary: 219 100% 65%;
+    --sidebar-primary-foreground: 213 40% 7%;
+    --sidebar-accent: 214 18% 14%;
+    --sidebar-accent-foreground: 210 24% 96%;
+    --sidebar-border: 214 14% 19%;
+    --sidebar-ring: 219 100% 65%;
   }
+
+  :root {
+    --gradient-desktop:
+      radial-gradient(120% 90% at 10% -10%, hsl(219 80% 88% / 0.6) 0%, transparent 58%),
+      radial-gradient(90% 80% at 92% 6%, hsl(196 70% 90% / 0.5) 0%, transparent 60%),
+      linear-gradient(180deg, hsl(210 30% 98%) 0%, hsl(212 22% 93%) 100%);
+    --shadow-dock: 0 18px 46px -22px hsl(217 40% 30% / 0.35), 0 1px 0 hsl(0 0% 100% / 0.6) inset;
+  }
+
 }
 
 @layer base {
