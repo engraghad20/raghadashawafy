@@ -168,6 +168,20 @@ const translations: Record<Language, Record<string, string>> = {
     'ws.reset': 'إعادة الضبط',
     'ws.download': 'تحميل',
     'ws.terminalInput': 'إدخال أمر الطرفية',
+    'ws.projects': 'المشاريع',
+    'ws.certificates': 'الشهادات',
+    'ws.skills': 'المهارات',
+    'ws.contact': 'التواصل',
+    'ws.featured': 'أعمال مختارة',
+    'ws.links': 'روابط',
+    'ws.readAbout': 'اقرأ نبذتي',
+    'ws.identity': 'الهوية',
+    'ws.overview': 'نظرة عامة',
+    'ws.techStack': 'التقنيات',
+    'ws.deployment': 'الروابط والنشر',
+    'ws.gallery': 'معاينة',
+    'ws.focusAreas': 'مجالات التركيز',
+
   },
 
 };
