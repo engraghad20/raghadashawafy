@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, Download, Github, Linkedin } from 'lucide-react';
-import { profile, projects, certificates, skillFiles, pick, type Lang } from '@/data/portfolio';
+import { profile, projects, pick, type Lang } from '@/data/portfolio';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useWorkspace } from '../WorkspaceContext';
 import { aboutTab, projectTab, terminalTab } from '../tabs';
