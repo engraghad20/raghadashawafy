@@ -1,4 +1,4 @@
-import { memo, useRef, useState } from 'react';
+import { memo, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import {
   Award,
@@ -87,7 +87,6 @@ const Dock = memo(() => {
   const { language } = useLanguage();
   const reduced = useReducedMotion();
   const [hovered, setHovered] = useState<string | null>(null);
-  const ref = useRef<HTMLDivElement>(null);
 
   // Proximity magnification: neighbours of the hovered icon lift slightly less.
   const scaleFor = (index: number) => {
@@ -103,7 +102,6 @@ const Dock = memo(() => {
   return (
     <div className="pointer-events-none absolute inset-x-0 bottom-0 z-30 flex justify-center pb-3 sm:pb-4">
       <motion.nav
-        ref={ref}
         aria-label={language === 'ar' ? 'شريط التنقل' : 'Dock navigation'}
         initial={reduced ? false : { y: 34, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
