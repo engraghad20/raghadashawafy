@@ -1,12 +1,11 @@
 import { Suspense, lazy, memo } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
-import { Command, Files, Globe, Moon, Sun } from 'lucide-react';
-import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { useTheme } from '@/contexts/ThemeContext';
 import { useWorkspace } from './WorkspaceContext';
 import Explorer from './Explorer';
 import TabBar from './TabBar';
+import MenuBar from './MenuBar';
+import Dock from './Dock';
 import CommandPalette from './CommandPalette';
 import ReadmeView from './views/ReadmeView';
 
@@ -17,9 +16,6 @@ const CertificateView = lazy(() => import('./views/CertificateView'));
 const LeadershipView = lazy(() => import('./views/LeadershipView'));
 const ExperienceView = lazy(() => import('./views/ExperienceView'));
 const TerminalView = lazy(() => import('./views/TerminalView'));
-
-const iconBtn =
-  'inline-flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground transition-colors duration-200 hover:bg-secondary/60 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring';
 
 const ViewFallback = () => (
   <div className="mx-auto w-full max-w-3xl px-6 py-16">
@@ -32,10 +28,23 @@ const ViewFallback = () => (
   </div>
 );
 
+const TrafficLights = () => (
+  <div className="flex items-center gap-[6px]" aria-hidden>
+    <span className="h-[11px] w-[11px] rounded-full bg-[#ff5f57]/85" />
+    <span className="h-[11px] w-[11px] rounded-full bg-[#febc2e]/85" />
+    <span className="h-[11px] w-[11px] rounded-full bg-[#28c840]/85" />
+  </div>
+);
+
 const WorkspaceLayout = memo(() => {
-  const { tabs, activeId, setPaletteOpen, mobileNavOpen, setMobileNavOpen } = useWorkspace();
-  const { t, language, setLanguage } = useLanguage();
-  const { toggleTheme, isDark } = useTheme();
+  const { tabs, activeId, language: _unused } = { ...useWorkspace(), language: null } as never;
+  return <Shell />;
+});
+
+const Shell = () => {
+  const { tabs, activeId } = useWorkspace();
+  const { language } = useLanguage();
+  const reduced = useReducedMotion();
   const active = tabs.find((tb) => tb.id === activeId) ?? tabs[0];
 
   const renderView = () => {
@@ -60,83 +69,70 @@ const WorkspaceLayout = memo(() => {
   };
 
   return (
-    <div className="flex h-dvh flex-col bg-background text-foreground">
-      {/* Top bar */}
-      <header className="flex h-12 shrink-0 items-center gap-2 border-b border-border/70 bg-card/40 px-3">
-        <Sheet open={mobileNavOpen} onOpenChange={setMobileNavOpen}>
-          <SheetTrigger className={`${iconBtn} lg:hidden`} aria-label={t('ws.explorer')}>
-            <Files className="h-4 w-4" aria-hidden />
-          </SheetTrigger>
-          <SheetContent side="left" className="w-72 border-border/70 bg-card p-0">
-            <Explorer />
-          </SheetContent>
-        </Sheet>
+    <div className="desktop-bg relative flex h-dvh flex-col overflow-hidden text-foreground">
+      <MenuBar context={`workspace / ${active.label}`} />
 
-        <span className="truncate font-mono text-xs text-muted-foreground">
-          <span className="text-foreground">raghad</span>/workspace
-        </span>
-
-        <button
-          type="button"
-          onClick={() => setPaletteOpen(true)}
-          className="ms-auto hidden items-center gap-2 rounded-lg border border-border/70 bg-secondary/30 px-3 py-1.5 text-xs text-muted-foreground transition-colors duration-200 hover:border-accent/40 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:inline-flex"
+      {/* Desktop stage */}
+      <div className="relative flex min-h-0 flex-1 flex-col px-0 pb-16 pt-0 sm:px-4 sm:pb-20 sm:pt-4 lg:px-8 lg:pt-6">
+        <motion.section
+          initial={reduced ? false : { opacity: 0, y: 14, scale: 0.985 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ type: 'spring', stiffness: 210, damping: 26 }}
+          className="os-window relative flex min-h-0 flex-1 overflow-hidden rounded-none sm:rounded-2xl"
+          aria-label={language === 'ar' ? 'نافذة مساحة العمل' : 'Workspace window'}
         >
-          <Command className="h-3.5 w-3.5" aria-hidden />
-          {t('ws.search')}
-          <kbd className="rounded border border-border/80 px-1.5 py-0.5 font-mono text-[10px]">⌘K</kbd>
-        </button>
+          {/* Sidebar */}
+          <aside className="hidden w-[248px] shrink-0 flex-col border-e border-border/60 bg-background/30 lg:flex">
+            <div className="flex h-10 shrink-0 items-center px-4">
+              <TrafficLights />
+            </div>
+            <div className="min-h-0 flex-1">
+              <Explorer />
+            </div>
+          </aside>
 
-        <div className="ms-auto flex items-center gap-1 sm:ms-0">
-          <button
-            type="button"
-            onClick={() => setLanguage(language === 'en' ? 'ar' : 'en')}
-            className={iconBtn}
-            aria-label={language === 'en' ? 'العربية' : 'English'}
-          >
-            <Globe className="h-4 w-4" aria-hidden />
-          </button>
-          <button type="button" onClick={toggleTheme} className={iconBtn} aria-label={t('ws.toggleTheme')}>
-            {isDark ? <Sun className="h-4 w-4" aria-hidden /> : <Moon className="h-4 w-4" aria-hidden />}
-          </button>
-        </div>
-      </header>
+          {/* Editor pane */}
+          <div className="flex min-w-0 flex-1 flex-col">
+            <div className="flex h-10 shrink-0 items-center gap-3 border-b border-border/50 px-3 lg:px-4">
+              <span className="lg:hidden">
+                <TrafficLights />
+              </span>
+              <p className="truncate font-mono text-[11px] text-muted-foreground">{active.label}</p>
+            </div>
 
-      <div className="flex min-h-0 flex-1">
-        {/* Explorer */}
-        <aside className="hidden w-64 shrink-0 border-e border-border/70 bg-card/30 lg:block">
-          <Explorer />
-        </aside>
+            <TabBar />
 
-        {/* Editor */}
-        <div className="flex min-w-0 flex-1 flex-col">
-          <TabBar />
-          <main className="min-h-0 flex-1 overflow-y-auto">
-            <Suspense fallback={<ViewFallback />}>
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.div
-                  key={active.id}
-                  initial={{ opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -4 }}
-                  transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-                >
-                  {renderView()}
-                </motion.div>
-              </AnimatePresence>
-            </Suspense>
-          </main>
-          <footer className="flex h-8 shrink-0 items-center gap-4 border-t border-border/70 bg-card/40 px-4 font-mono text-[10px] text-muted-foreground">
-            <span className="truncate">{active.label}</span>
-            <span className="ms-auto hidden sm:inline">UTF-8</span>
-            <span className="hidden sm:inline">{language.toUpperCase()}</span>
-          </footer>
-        </div>
+            <main id="content" className="relative min-h-0 flex-1 overflow-y-auto">
+              <Suspense fallback={<ViewFallback />}>
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.div
+                    key={active.id}
+                    initial={reduced ? false : { opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={reduced ? undefined : { opacity: 0, y: -6 }}
+                    transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                  >
+                    {renderView()}
+                  </motion.div>
+                </AnimatePresence>
+              </Suspense>
+            </main>
+
+            <footer className="flex h-8 shrink-0 items-center gap-4 border-t border-border/50 bg-background/25 px-4 font-mono text-[10px] text-muted-foreground">
+              <span className="truncate">{active.label}</span>
+              <span className="ms-auto hidden sm:inline">UTF-8</span>
+              <span className="hidden sm:inline">{language.toUpperCase()}</span>
+            </footer>
+          </div>
+        </motion.section>
       </div>
 
+      <Dock />
       <CommandPalette />
     </div>
   );
-});
+};
+
 WorkspaceLayout.displayName = 'WorkspaceLayout';
 
 export default WorkspaceLayout;
