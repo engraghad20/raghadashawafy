@@ -94,16 +94,22 @@ const ReadmeView = () => {
 
       <hr className="my-12 border-border/60" />
 
-      <dl className="grid grid-cols-3 gap-6">
+      <dl className="grid grid-cols-3 gap-2.5 sm:gap-4">
         {stats.map((s) => (
-          <div key={s.label}>
-            <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+          <div
+            key={s.label}
+            className="glass-panel rounded-xl px-4 py-3.5 transition-colors duration-200 hover:border-accent/30"
+          >
+            <dd className="text-[26px] font-semibold leading-none tabular-nums tracking-tight text-foreground">
+              {s.value}
+            </dd>
+            <dt className="mt-2 font-mono text-[10.5px] uppercase tracking-[0.16em] text-muted-foreground">
               {s.label}
             </dt>
-            <dd className="mt-1 text-2xl font-semibold tabular-nums text-foreground">{s.value}</dd>
           </div>
         ))}
       </dl>
+
 
       <hr className="my-12 border-border/60" />
 
