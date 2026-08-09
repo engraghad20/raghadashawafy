@@ -129,6 +129,8 @@ const Shell = () => {
   );
 };
 
+const WorkspaceLayout = memo(Shell);
 WorkspaceLayout.displayName = 'WorkspaceLayout';
 
 export default WorkspaceLayout;
+
