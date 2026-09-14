@@ -80,6 +80,21 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    id: 'golden-smile-companion',
+    file: 'golden_smile_companion.ts',
+    title: {
+      en: 'Golden Smile Companion | Virtual Dental Hospital',
+      ar: 'Golden Smile Companion | مستشفى أسنان افتراضي',
+    },
+    description: {
+      en: 'A complete virtual dental hospital website integrated with an intelligent chatbot powered by n8n that responds to customers 24/7, while every booking and customer detail is sent directly to Google Sheets. The conversational flow captures patient name, phone number, and preferred appointment time in natural Arabic, confirms the booking instantly, and syncs the record to the clinic operations sheet — no manual data entry required.',
+      ar: 'موقع كامل لمستشفى أسنان افتراضي مربوط بشات بوت ذكي عبر n8n يرد على العملاء على مدار الساعة، وأي حجز أو بيانات عميل تُرسل مباشرة إلى Google Sheets. يتعامل الشات بوت مع المحادثة بالعربية الطبيعية فيجمع الاسم ورقم الجوال والوقت المفضل للموعد، ويؤكد الحجز فورًا ويزامن السجل مع جدول عمليات العيادة دون أي إدخال يدوي للبيانات.',
+    },
+    image: goldenSmileImg,
+    github: 'https://github.com/engraghad20/golden-smile-companion.git',
+    stack: ['n8n', 'AI Chatbot', 'Automation', 'Google Sheets API', 'React'],
+  },
+  {
     id: 'muyassir-ai',
     file: 'muyassir_ai.ts',
     title: {
