@@ -9,6 +9,7 @@ import sirajImg from '@/assets/projects/siraj-app.jpeg';
 import salesDashboardImg from '@/assets/projects/sales-dashboard.jpeg';
 import raghadVisionAIImg from '@/assets/projects/raghad-vision-ai.jpeg';
 import muyassirAIImg from '@/assets/projects/muyassir-ai.png';
+import goldenSmileImg from '@/assets/projects/golden-smile-companion.jpeg';
 
 import hashPlusFullstack from '@/assets/certificates/hash-plus-fullstack.jpg';
 import hashPlusAI from '@/assets/certificates/hash-plus-ai.jpg';
