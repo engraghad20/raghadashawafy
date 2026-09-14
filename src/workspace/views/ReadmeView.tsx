@@ -6,6 +6,7 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { useWorkspace } from '../WorkspaceContext';
 import { aboutTab, projectTab, terminalTab } from '../tabs';
 import { Chip, SectionLabel, Surface } from './primitives';
+import { downloadCV } from '@/lib/downloadCV';
 
 const useTyped = (text: string) => {
   const reduced = useMemo(
