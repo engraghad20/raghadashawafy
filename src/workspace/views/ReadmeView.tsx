@@ -82,14 +82,14 @@ const ReadmeView = () => {
         >
           {t('ws.contact')}
         </button>
-        <a
-          href={profile.cvPdf}
-          download
+        <button
+          type="button"
+          onClick={downloadCV}
           className="inline-flex items-center gap-2 rounded-lg px-3 py-2.5 text-sm text-muted-foreground transition-colors duration-200 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           <Download className="h-4 w-4" aria-hidden />
           {t('nav.downloadCV')}
-        </a>
+        </button>
       </div>
 
       <hr className="my-12 border-border/60" />
