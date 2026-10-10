@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Globe } from 'lucide-react';
 import { leadership } from '@/data/portfolio';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { Surface } from './primitives';
@@ -74,6 +74,24 @@ const LeadershipView = () => {
           <p className="mt-1.5 font-mono text-xs text-muted-foreground">
             {leadership.tagline[lang]} · {leadership.period[lang]}
           </p>
+          <a
+            href={leadership.website}
+            target="_blank"
+            rel="noreferrer noopener"
+            dir="ltr"
+            className="group mt-4 inline-flex items-center gap-2 rounded-full border border-border/70 bg-card/40 px-3.5 py-1.5 font-mono text-[11px] text-muted-foreground transition-all duration-200 hover:border-accent/50 hover:bg-accent/10 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            <Globe className="h-3 w-3 shrink-0" aria-hidden />
+            <span className="uppercase tracking-[0.12em]">{t('ws.visitWebsite')}</span>
+            <span aria-hidden className="text-muted-foreground/40">/</span>
+            <span className="text-foreground/80 transition-colors duration-200 group-hover:text-accent">
+              www.bittobest.com
+            </span>
+            <ArrowUpRight
+              className="h-3 w-3 shrink-0 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+              aria-hidden
+            />
+          </a>
         </motion.div>
 
         <motion.section variants={item} className="mt-10">
