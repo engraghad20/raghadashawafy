@@ -402,26 +402,75 @@ export const timeline: TimelineEntry[] = certificates.map((c, i) => ({
 // ─── Leadership / venture experience ───────────────────────────────────────
 export const leadership = {
   file: 'Leadership.md',
-  role: 'Co-Founder & AI Engineer',
+  role: { en: 'Co-Founder & AI Engineer', ar: 'شريكة مؤسسة ومهندسة ذكاء اصطناعي' },
   org: 'BitToBest',
-  tagline: 'From Bit to Mastery',
-  period: '2025 — Present',
+  tagline: { en: 'From Bit to Mastery', ar: 'من البِت إلى الإتقان' },
+  period: { en: '2025 — Present', ar: '2025 — حتى الآن' },
   website: 'https://www.bittobest.com/',
-  description:
-    'An Arabic educational platform that understands you! It takes you on a journey from beginner to professional, teaching modern technologies through real-world projects in an environment designed for you — completely free.',
-  founding: [
-    'Co-founded BitToBest and contributed to shaping its vision, product direction, and technical strategy from its early stages.',
-    'Contribute to building and evolving the product, from ideas and experimentation to real, usable learning experiences.',
-    'Contribute to product planning, prioritization, and technical decision-making, balancing user needs, technical feasibility, and startup goals.',
-    'Collaborate with the team to turn ideas into practical products and continuously improve the platform.',
-    'Contribute to the long-term technical and product direction of BitToBest as the startup grows.',
-  ],
-  aiEngineering: [
-    'Lead and develop the AI direction at BitToBest, translating platform and user needs into practical AI-powered solutions.',
-    'Design, develop, and integrate AI-powered features into the platform and its learning experiences.',
-    'Research, evaluate, and experiment with modern AI models, tools, frameworks, and technologies to identify practical opportunities for the product.',
-    'Translate product ideas and user needs into technical AI solutions, moving from experimentation and prototyping toward implementation and continuous improvement.',
-    "Contribute to building intelligent learning experiences and continuously evolving the platform's AI capabilities.",
+  description: {
+    en: 'An Arabic-first educational technology platform designed to help learners progress from beginner to professional through structured technology roadmaps, hands-on projects, and accessible learning experiences — free of charge.',
+    ar: 'منصة تعليمية تقنية باللغة العربية تهدف إلى تمكين المتعلمين من الانتقال من مستوى المبتدئ إلى الاحتراف، عبر مسارات تقنية منظمة، ومشاريع تطبيقية، وتجربة تعلم متاحة للجميع مجانًا.',
+  },
+  sections: [
+    {
+      index: '01',
+      label: { en: 'Founding & Product Development', ar: 'التأسيس وتطوير المنتج' },
+      items: {
+        en: [
+          'Co-founded BitToBest and contributed to defining its vision, product direction, and long-term development strategy.',
+          "Contribute to shaping the platform's learning experience, product structure, and core educational features.",
+          'Translate educational needs and product ideas into actionable development plans, aligning user needs with technical feasibility and startup priorities.',
+          'Collaborate with a cross-functional team to coordinate development activities, establish priorities, and move product initiatives from concept toward implementation.',
+          "Contribute to the platform's continuous improvement, with a focus on usability, accessibility, and scalable growth.",
+        ],
+        ar: [
+          'المشاركة في تأسيس BitToBest والمساهمة في صياغة رؤيتها وتوجهها العام واستراتيجيتها التطويرية.',
+          'المساهمة في تشكيل تجربة التعلم وهيكل المنصة وتحديد خصائصها التعليمية الأساسية.',
+          'تحويل احتياجات المتعلمين والأفكار التطويرية إلى خطط عمل واضحة، مع مراعاة الجدوى التقنية وأولويات المنتج.',
+          'التنسيق مع الفريق لتحديد الأولويات وتنظيم جهود التطوير وتحويل الأفكار إلى حلول قابلة للتنفيذ.',
+          'المساهمة في تطوير المنصة وتحسين تجربتها بما يدعم سهولة الاستخدام وإمكانية التوسع مستقبلًا.',
+        ],
+      },
+    },
+    {
+      index: '02',
+      label: { en: 'AI Engineering & Integration', ar: 'هندسة الذكاء الاصطناعي وتكامله' },
+      items: {
+        en: [
+          "Lead the platform's AI direction, identifying opportunities to integrate intelligent capabilities into the learning experience.",
+          'Research and evaluate AI models, tools, and frameworks to identify practical solutions aligned with the platform’s needs.',
+          'Translate learning challenges and product requirements into AI solution concepts, prototypes, and implementation plans.',
+          'Explore AI-powered educational experiences, including personalized explanations, coding assistance, and interactive learning support.',
+          "Contribute to the technical planning and continuous evolution of BitToBest's AI capabilities.",
+        ],
+        ar: [
+          'قيادة التوجه الخاص بالذكاء الاصطناعي في المنصة، وتحديد فرص توظيفه لتحسين تجربة التعلم.',
+          'البحث في نماذج الذكاء الاصطناعي والأدوات والأطر التقنية وتقييم مدى ملاءمتها لاحتياجات المنتج.',
+          'تحويل التحديات التعليمية ومتطلبات المنصة إلى تصورات وحلول للذكاء الاصطناعي، بدءًا من دراسة الفكرة والنماذج الأولية وصولًا إلى التخطيط للتنفيذ.',
+          'استكشاف تجارب تعليمية مدعومة بالذكاء الاصطناعي، تشمل الشرح المتكيف مع مستوى المتعلم، والمساعدة في البرمجة، والدعم التعليمي التفاعلي.',
+          'المساهمة في التخطيط التقني والتطوير المستمر لقدرات الذكاء الاصطناعي في المنصة.',
+        ],
+      },
+    },
+    {
+      index: '03',
+      label: { en: 'Technical Leadership & Team Coordination', ar: 'القيادة التقنية وتنسيق الفريق' },
+      items: {
+        en: [
+          'Coordinate team workflows, align responsibilities, and support progress toward shared product milestones.',
+          'Structure technical learning roadmaps and educational guides across technology specializations.',
+          'Organize educational content and learning pathways into structured, actionable journeys for learners.',
+          'Collaborate across technical and educational functions to maintain consistency between the platform’s vision, learning content, and product development.',
+        ],
+        ar: [
+          'تنظيم سير العمل بين أعضاء الفريق، وتنسيق المسؤوليات، ومتابعة التقدم نحو الأهداف المشتركة.',
+          'إعداد وتنظيم الأدلة التعليمية والمسارات التقنية لمجموعة من التخصصات.',
+          'تصميم هيكلة تعليمية تحول المحتوى التقني إلى مسارات واضحة ومتدرجة وقابلة للتطبيق.',
+          'التنسيق بين الجوانب التقنية والتعليمية لضمان اتساق تطوير المنتج مع رؤية المنصة واحتياجات المتعلمين.',
+        ],
+      },
+    },
   ],
 };
+
 
