@@ -8,7 +8,10 @@ export type TabKind =
   | 'certificate'
   | 'leadership'
   | 'experience'
-  | 'terminal';
+  | 'terminal'
+  | 'projects'
+  | 'skills'
+  | 'certificates';
 
 export interface Tab {
   id: string;
