@@ -6,8 +6,8 @@ export const fadeIn = {
   transition: { duration: 0.32, ease: [0.22, 1, 0.36, 1] as const },
 };
 
-export const Surface = ({ children }: { children: React.ReactNode }) => (
-  <motion.div {...fadeIn} className="mx-auto w-full max-w-3xl px-6 py-12 md:px-12 md:py-16">
+export const Surface = ({ children, wide }: { children: React.ReactNode; wide?: boolean }) => (
+  <motion.div {...fadeIn} className={`mx-auto w-full ${wide ? 'max-w-5xl' : 'max-w-3xl'} px-6 py-12 md:px-12 md:py-16`}>
     {children}
   </motion.div>
 );
