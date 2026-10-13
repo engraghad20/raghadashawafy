@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@/components/ui/command';
 import { useWorkspace } from './WorkspaceContext';
-import { aboutTab, buildSearchIndex, experienceTab, fuzzyScore, readmeTab, terminalTab } from './tabs';
+import { aboutTab, buildSearchIndex, leadershipTab, fuzzyScore, readmeTab, terminalTab } from './tabs';
 import { profile, type Lang } from '@/data/portfolio';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useTheme } from '@/contexts/ThemeContext';
@@ -76,7 +76,7 @@ const CommandPalette = () => {
           <CommandItem value="cmd-about" onSelect={() => go(() => openTab(aboutTab))}>
             {t('nav.about')}
           </CommandItem>
-          <CommandItem value="cmd-experience" onSelect={() => go(() => openTab(experienceTab))}>
+          <CommandItem value="cmd-experience" onSelect={() => go(() => openTab(leadershipTab))}>
             {t('ws.experience')}
           </CommandItem>
           <CommandItem value="cmd-contact" onSelect={() => go(() => openTab(terminalTab))}>

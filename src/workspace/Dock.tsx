@@ -9,81 +9,20 @@ import {
   Terminal,
   UserRound,
 } from 'lucide-react';
-import { useWorkspace, type Tab } from './WorkspaceContext';
-import {
-  aboutTab,
-  certTab,
-  leadershipTab,
-  projectTab,
-  readmeTab,
-  skillTab,
-  terminalTab,
-} from './tabs';
-import { certificates, projects, skillFiles } from '@/data/portfolio';
+import { useWorkspace } from './WorkspaceContext';
+import { sectionOf, sections, type SectionKey } from './tabs';
 import { useLanguage } from '@/contexts/LanguageContext';
 
-type DockItem = {
-  key: string;
-  label: { en: string; ar: string };
-  icon: typeof FileText;
-  tab: Tab;
-  match: (activeId: string) => boolean;
+const icons: Record<SectionKey, typeof FileText> = {
+  home: FileText, about: UserRound, experience: Rocket, projects: FolderCode,
+  skills: Sparkles, certificates: Award, contact: Terminal,
 };
-
-const items: DockItem[] = [
-  {
-    key: 'readme',
-    label: { en: 'Home', ar: 'الرئيسية' },
-    icon: FileText,
-    tab: readmeTab,
-    match: (id) => id === 'readme',
-  },
-  {
-    key: 'about',
-    label: { en: 'About', ar: 'نبذة' },
-    icon: UserRound,
-    tab: aboutTab,
-    match: (id) => id === 'about',
-  },
-  {
-    key: 'projects',
-    label: { en: 'Projects', ar: 'المشاريع' },
-    icon: FolderCode,
-    tab: projectTab(projects[0].id),
-    match: (id) => id.startsWith('project:'),
-  },
-  {
-    key: 'experience',
-    label: { en: 'Experience', ar: 'الخبرات' },
-    icon: Rocket,
-    tab: leadershipTab,
-    match: (id) => id === 'leadership' || id === 'experience',
-  },
-  {
-    key: 'certificates',
-    label: { en: 'Certificates', ar: 'الشهادات' },
-    icon: Award,
-    tab: certTab(certificates[0].id),
-    match: (id) => id.startsWith('cert:'),
-  },
-  {
-    key: 'skills',
-    label: { en: 'Skills', ar: 'المهارات' },
-    icon: Sparkles,
-    tab: skillTab(skillFiles[0].id),
-    match: (id) => id.startsWith('skill:'),
-  },
-  {
-    key: 'contact',
-    label: { en: 'Contact', ar: 'التواصل' },
-    icon: Terminal,
-    tab: terminalTab,
-    match: (id) => id === 'terminal',
-  },
-];
+const items = sections.map((s) => ({ key: s.key, label: s.label, icon: icons[s.key], tab: s.tab }));
 
 const Dock = memo(() => {
-  const { openTab, activeId } = useWorkspace();
+  const { openTab, activeId, tabs } = useWorkspace();
+  const activeTab = tabs.find((t) => t.id === activeId) ?? tabs[0];
+  const activeSection = sectionOf(activeTab);
   const { language } = useLanguage();
   const reduced = useReducedMotion();
   const [hovered, setHovered] = useState<string | null>(null);
@@ -107,10 +46,10 @@ const Dock = memo(() => {
         animate={{ y: 0, opacity: 1 }}
         transition={{ type: 'spring', stiffness: 260, damping: 26, delay: 0.15 }}
         onMouseLeave={() => setHovered(null)}
-        className="dock-surface pointer-events-auto flex max-w-[95vw] items-end gap-1 overflow-x-auto px-2 py-2 [scrollbar-width:none] sm:gap-1.5 sm:px-2.5 [&::-webkit-scrollbar]:hidden"
+        className="dock-surface pointer-events-auto flex max-w-[95vw] items-end gap-1 overflow-x-auto px-2 pb-5 pt-2 sm:py-2 [scrollbar-width:none] sm:gap-1.5 sm:px-2.5 [&::-webkit-scrollbar]:hidden"
       >
         {items.map((item, i) => {
-          const active = item.match(activeId);
+          const active = item.key === activeSection;
           const Icon = item.icon;
           return (
             <motion.button
@@ -127,12 +66,13 @@ const Dock = memo(() => {
               className="group relative flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] border border-border/50 bg-secondary/40 text-muted-foreground transition-colors duration-200 hover:border-accent/40 hover:bg-secondary/70 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-transparent aria-[current=page]:border-accent/50 aria-[current=page]:text-accent"
             >
               <Icon className="h-[18px] w-[18px]" aria-hidden />
-              <span className="sr-only">{item.label[language === 'ar' ? 'ar' : 'en']}</span>
+              <span className="absolute -bottom-3.5 whitespace-nowrap text-[9px] leading-none sm:hidden">{item.label[language === 'ar' ? 'ar' : 'en']}</span>
+              <span className="sr-only sm:not-sr-only sm:hidden">{item.label[language === 'ar' ? 'ar' : 'en']}</span>
 
               {/* Tooltip */}
               <span
                 aria-hidden
-                className="pointer-events-none absolute -top-9 whitespace-nowrap rounded-md border border-border/60 bg-popover/90 px-2 py-1 font-mono text-[10px] text-foreground opacity-0 shadow-md backdrop-blur-md transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100"
+                className="pointer-events-none absolute -top-9 hidden sm:block whitespace-nowrap rounded-md border border-border/60 bg-popover/90 px-2 py-1 font-mono text-[10px] text-foreground opacity-0 shadow-md backdrop-blur-md transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100"
               >
                 {item.label[language === 'ar' ? 'ar' : 'en']}
               </span>
@@ -140,7 +80,7 @@ const Dock = memo(() => {
               {/* Active indicator */}
               <span
                 aria-hidden
-                className={`absolute -bottom-1 h-1 w-1 rounded-full bg-accent transition-opacity duration-200 ${
+                className={`absolute -bottom-1 hidden h-1 w-1 sm:block rounded-full bg-accent transition-opacity duration-200 ${
                   active ? 'opacity-100' : 'opacity-0'
                 }`}
               />
