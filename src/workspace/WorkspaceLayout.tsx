@@ -1,4 +1,5 @@
-import { Suspense, lazy, memo } from 'react';
+import { Suspense, lazy, memo, useEffect, useRef } from 'react';
+import SectionPager from './SectionPager';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useWorkspace } from './WorkspaceContext';
@@ -16,6 +17,9 @@ const CertificateView = lazy(() => import('./views/CertificateView'));
 const LeadershipView = lazy(() => import('./views/LeadershipView'));
 const ExperienceView = lazy(() => import('./views/ExperienceView'));
 const TerminalView = lazy(() => import('./views/TerminalView'));
+const ProjectsView = lazy(() => import('./views/CollectionViews').then((m) => ({ default: m.ProjectsView })));
+const SkillsView = lazy(() => import('./views/CollectionViews').then((m) => ({ default: m.SkillsView })));
+const CertificatesView = lazy(() => import('./views/CollectionViews').then((m) => ({ default: m.CertificatesView })));
 
 const ViewFallback = () => (
   <div className="mx-auto w-full max-w-3xl px-6 py-16">
@@ -42,6 +46,10 @@ const Shell = () => {
   const { language } = useLanguage();
   const reduced = useReducedMotion();
   const active = tabs.find((tb) => tb.id === activeId) ?? tabs[0];
+  const mainRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    mainRef.current?.scrollTo({ top: 0 });
+  }, [active.id]);
 
   const renderView = () => {
     switch (active.kind) {
@@ -59,6 +67,12 @@ const Shell = () => {
         return <ExperienceView />;
       case 'terminal':
         return <TerminalView />;
+      case 'projects':
+        return <ProjectsView />;
+      case 'skills':
+        return <SkillsView />;
+      case 'certificates':
+        return <CertificatesView />;
       default:
         return <ReadmeView />;
     }
@@ -96,9 +110,9 @@ const Shell = () => {
               <p className="truncate font-mono text-[11px] text-muted-foreground">{active.label}</p>
             </div>
 
-            <TabBar />
+            <div className="hidden sm:block"><TabBar /></div>
 
-            <main id="content" className="relative min-h-0 flex-1 overflow-y-auto">
+            <main ref={mainRef} id="content" className="relative min-h-0 flex-1 overflow-y-auto">
               <Suspense fallback={<ViewFallback />}>
                 <AnimatePresence mode="wait" initial={false}>
                   <motion.div
@@ -109,6 +123,7 @@ const Shell = () => {
                     transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
                   >
                     {renderView()}
+                    <SectionPager tab={active} />
                   </motion.div>
                 </AnimatePresence>
               </Suspense>
