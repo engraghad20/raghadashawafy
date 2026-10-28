@@ -113,7 +113,7 @@ const ReadmeView = () => {
             <dd className="text-gradient text-[28px] font-bold leading-none tabular-nums tracking-tight">
               {s.value}
             </dd>
-            <dt className="mt-2 font-mono text-[10.5px] uppercase tracking-[0.16em] text-muted-foreground">
+            <dt className="mt-2 truncate font-mono text-[9.5px] uppercase tracking-[0.08em] sm:text-[10.5px] sm:tracking-[0.16em] text-muted-foreground">
               {s.label}
             </dt>
           </div>
