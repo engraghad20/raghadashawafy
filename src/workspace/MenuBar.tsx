@@ -7,7 +7,7 @@ import { useWorkspace } from './WorkspaceContext';
 import Explorer from './Explorer';
 
 const iconBtn =
-  'inline-flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground transition-colors duration-200 hover:bg-secondary/70 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring';
+  'inline-flex h-10 w-10 items-center justify-center rounded-md text-muted-foreground transition-colors duration-200 hover:bg-secondary/70 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:h-7 sm:w-7';
 
 const useClock = () => {
   const [now, setNow] = useState(() => new Date());
@@ -27,7 +27,7 @@ const MenuBar = memo(({ context }: { context: string }) => {
   const time = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit' }).format(now);
 
   return (
-    <header className="relative z-30 flex h-9 shrink-0 items-center gap-2 border-b border-border/50 bg-card/45 px-2.5 backdrop-blur-xl sm:px-4">
+    <header className="relative z-30 flex h-12 shrink-0 items-center gap-2 border-b border-border/50 bg-card/45 px-2.5 backdrop-blur-xl sm:h-9 sm:px-4">
       <Sheet open={mobileNavOpen} onOpenChange={setMobileNavOpen}>
         <SheetTrigger className={`${iconBtn} lg:hidden`} aria-label={t('ws.explorer')}>
           <Files className="h-4 w-4" aria-hidden />

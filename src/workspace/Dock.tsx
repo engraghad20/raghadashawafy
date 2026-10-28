@@ -39,14 +39,14 @@ const Dock = memo(() => {
   };
 
   return (
-    <div className="pointer-events-none absolute inset-x-0 bottom-0 z-30 flex justify-center pb-3 sm:pb-4">
+    <div className="pointer-events-none absolute inset-x-0 bottom-0 z-30 flex justify-center px-2 pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:px-0 sm:pb-4">
       <motion.nav
         aria-label={language === 'ar' ? 'شريط التنقل' : 'Dock navigation'}
         initial={reduced ? false : { y: 34, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ type: 'spring', stiffness: 260, damping: 26, delay: 0.15 }}
         onMouseLeave={() => setHovered(null)}
-        className="dock-surface pointer-events-auto flex max-w-[95vw] items-end gap-1 overflow-x-auto px-2 pb-5 pt-2 sm:py-2 [scrollbar-width:none] sm:gap-1.5 sm:px-2.5 [&::-webkit-scrollbar]:hidden"
+        className="dock-surface pointer-events-auto flex max-w-full items-end gap-1 overflow-x-auto px-2 pb-5 pt-2 sm:max-w-[95vw] sm:py-2 [scrollbar-width:none] sm:gap-1.5 sm:px-2.5 [&::-webkit-scrollbar]:hidden"
       >
         {items.map((item, i) => {
           const active = item.key === activeSection;
@@ -63,7 +63,7 @@ const Dock = memo(() => {
               animate={{ scale: scaleFor(i) }}
               transition={{ type: 'spring', stiffness: 420, damping: 28 }}
               style={{ originY: 1 }}
-              className="group relative flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] border border-border/50 bg-secondary/40 text-muted-foreground transition-colors duration-200 hover:border-accent/40 hover:bg-secondary/70 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-transparent aria-[current=page]:border-accent/50 aria-[current=page]:text-accent"
+              className="group relative flex h-12 w-12 shrink-0 items-center justify-center rounded-[14px] border border-border/50 bg-secondary/40 text-muted-foreground transition-colors duration-200 hover:border-accent/40 hover:bg-secondary/70 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-transparent aria-[current=page]:border-accent/50 aria-[current=page]:text-accent sm:h-11 sm:w-11"
             >
               <Icon className="h-[18px] w-[18px]" aria-hidden />
               <span className="absolute -bottom-3.5 whitespace-nowrap text-[9px] leading-none sm:hidden">{item.label[language === 'ar' ? 'ar' : 'en']}</span>
