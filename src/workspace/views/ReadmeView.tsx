@@ -47,10 +47,18 @@ const ReadmeView = () => {
 
   return (
     <Surface>
-      <p className="mb-3 font-mono text-xs text-muted-foreground"># README.md</p>
+      <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-3 py-1 font-mono text-[11px] text-accent">
+        <span className="relative flex h-2 w-2">
+          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60" />
+          <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
+        </span>
+        {lang === 'ar' ? 'متاحة للفرص الجديدة' : 'Open to opportunities'}
+      </div>
 
-      <h1 className="text-3xl font-semibold leading-tight tracking-tight text-foreground md:text-[2.6rem]">
-        {pick(profile.name, lang)}
+      <h1 className="text-[2rem] font-bold leading-[1.15] tracking-tight md:text-[3rem]">
+        <span className="bg-gradient-to-br from-foreground via-foreground to-foreground/60 bg-clip-text text-transparent">
+          {pick(profile.name, lang)}
+        </span>
       </h1>
 
       <p className="mt-3 min-h-[1.6em] font-mono text-sm text-accent md:text-base">
@@ -99,12 +107,13 @@ const ReadmeView = () => {
         {stats.map((s) => (
           <div
             key={s.label}
-            className="glass-panel rounded-xl px-4 py-3.5 transition-colors duration-200 hover:border-accent/30"
+            className="glass-panel relative overflow-hidden rounded-xl px-4 py-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/40"
           >
-            <dd className="text-[26px] font-semibold leading-none tabular-nums tracking-tight text-foreground">
+            <span aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent/70 to-transparent" />
+            <dd className="text-gradient text-[28px] font-bold leading-none tabular-nums tracking-tight">
               {s.value}
             </dd>
-            <dt className="mt-2 font-mono text-[10.5px] uppercase tracking-[0.16em] text-muted-foreground">
+            <dt className="mt-2 truncate font-mono text-[9.5px] uppercase tracking-[0.08em] sm:text-[10.5px] sm:tracking-[0.16em] text-muted-foreground">
               {s.label}
             </dt>
           </div>
