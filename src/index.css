@@ -147,11 +147,18 @@
 
   html {
     scroll-behavior: smooth;
+    /* Prevent the page itself from rubber-banding / horizontal scroll on mobile */
+    overflow-x: hidden;
+    overscroll-behavior-y: none;
   }
 
   body {
     @apply bg-background text-foreground font-sans antialiased;
     font-family: 'Inter', 'Cairo', sans-serif;
+    overflow-x: hidden;
+    /* Respect iOS notch / home indicator */
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
+    -webkit-tap-highlight-color: transparent;
   }
 
   [dir="rtl"] body {
