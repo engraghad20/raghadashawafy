@@ -173,7 +173,7 @@ const Explorer = memo(() => {
           active={activeId === 'leadership'}
           onClick={() => openTab(leadershipTab)}
           icon={<Rocket className="h-3.5 w-3.5" aria-hidden />}
-          label="Leadership.md"
+          label="Experience.md"
         />
         <Row
           active={activeId === 'terminal'}

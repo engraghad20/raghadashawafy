@@ -3,7 +3,7 @@ import { certificates, projects, skillFiles, type Lang } from '@/data/portfolio'
 
 export const readmeTab: Tab = { id: 'readme', kind: 'readme', label: 'README.md' };
 export const aboutTab: Tab = { id: 'about', kind: 'about', label: 'about_me.ts' };
-export const leadershipTab: Tab = { id: 'leadership', kind: 'leadership', label: 'Leadership.md' };
+export const leadershipTab: Tab = { id: 'leadership', kind: 'leadership', label: 'Experience.md' };
 export const experienceTab: Tab = { id: 'experience', kind: 'experience', label: 'Experience.log' };
 export const terminalTab: Tab = { id: 'terminal', kind: 'terminal', label: 'Contact.sh' };
 
