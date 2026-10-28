@@ -7,7 +7,7 @@ import { certificates, projects, skillFiles, type Lang } from '@/data/portfolio'
 import { useLanguage } from '@/contexts/LanguageContext';
 
 const rowBase =
-  'group flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-sm transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring';
+  'group flex w-full items-center gap-2 rounded-md px-2 py-2.5 text-sm transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring lg:py-1.5';
 
 const Row = ({
   active,
@@ -173,7 +173,7 @@ const Explorer = memo(() => {
           active={activeId === 'leadership'}
           onClick={() => openTab(leadershipTab)}
           icon={<Rocket className="h-3.5 w-3.5" aria-hidden />}
-          label="Leadership.md"
+          label="Experience.md"
         />
         <Row
           active={activeId === 'terminal'}

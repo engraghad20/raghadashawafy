@@ -83,7 +83,7 @@ const Shell = () => {
       <MenuBar context={`workspace / ${active.label}`} />
 
       {/* Desktop stage */}
-      <div className="relative flex min-h-0 flex-1 flex-col px-0 pb-16 pt-0 sm:px-4 sm:pb-20 sm:pt-4 lg:px-8 lg:pt-6">
+      <div className="relative flex min-h-0 flex-1 flex-col px-0 pb-[calc(4.25rem+env(safe-area-inset-bottom))] pt-0 sm:px-4 sm:pb-20 sm:pt-4 lg:px-8 lg:pt-6">
         <motion.section
           initial={reduced ? false : { opacity: 0, y: 14, scale: 0.985 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
