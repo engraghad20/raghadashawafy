@@ -10,6 +10,7 @@ import salesDashboardImg from '@/assets/projects/sales-dashboard.jpeg';
 import raghadVisionAIImg from '@/assets/projects/raghad-vision-ai.jpeg';
 import muyassirAIImg from '@/assets/projects/muyassir-ai.png';
 import goldenSmileImg from '@/assets/projects/golden-smile-companion.jpeg';
+import voiceSecretaryImg from '@/assets/projects/voice-secretary.png';
 
 import hashPlusFullstack from '@/assets/certificates/hash-plus-fullstack.jpg';
 import hashPlusAI from '@/assets/certificates/hash-plus-ai.jpg';
@@ -79,6 +80,21 @@ export type Project = {
 };
 
 export const projects: Project[] = [
+  {
+    id: 'voice-secretary',
+    file: 'voice_secretary.ts',
+    title: {
+      en: 'AI Voice Secretary | Smart Consultation Booking',
+      ar: 'سكرتير شخصي ذكي | حجز الاستشارات صوتيًا',
+    },
+    description: {
+      en: 'An intelligent voice assistant built with ElevenLabs that interacts with users in natural language and works as a personal secretary for receiving consultation requests and organizing bookings in an interactive, seamless way. It understands spoken Arabic, captures the caller’s details and preferred time, confirms the appointment instantly, and keeps the schedule organized — a fully hands-free booking experience available around the clock.',
+      ar: 'مساعد صوتي ذكي مبني بتقنية ElevenLabs يتفاعل مع المستخدم باللغة الطبيعية، ويعمل كسكرتير شخصي لاستقبال طلبات الاستشارات وتنظيم الحجوزات بطريقة تفاعلية وسلسة. يفهم العربية المنطوقة، ويلتقط بيانات المتصل والوقت المفضل، ويؤكد الموعد فورًا مع تنظيم الجدول — تجربة حجز صوتية كاملة متاحة على مدار الساعة دون أي تدخل يدوي.',
+    },
+    image: voiceSecretaryImg,
+    github: 'https://github.com/engraghad20/-.git',
+    stack: ['ElevenLabs', 'Voice AI', 'Conversational AI', 'NLP', 'Automation'],
+  },
   {
     id: 'golden-smile-companion',
     file: 'golden_smile_companion.ts',
