@@ -421,7 +421,7 @@ export const leadership = {
   role: { en: 'Co-Founder & AI Engineer', ar: 'شريكة مؤسسة ومهندسة ذكاء اصطناعي' },
   org: 'BitToBest',
   tagline: { en: 'From Bit to Mastery', ar: 'من البِت إلى الإتقان' },
-  period: { en: '2025 — Present', ar: '2025 — حتى الآن' },
+  period: { en: '2026 — Present', ar: '2026 — حتى الآن' },
   website: 'https://www.bittobest.com/',
   description: {
     en: 'An Arabic-first educational technology platform designed to help learners progress from beginner to professional through structured technology roadmaps, hands-on projects, and accessible learning experiences — free of charge.',
