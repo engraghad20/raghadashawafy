@@ -11,6 +11,7 @@ import raghadVisionAIImg from '@/assets/projects/raghad-vision-ai.jpeg';
 import muyassirAIImg from '@/assets/projects/muyassir-ai.png';
 import goldenSmileImg from '@/assets/projects/golden-smile-companion.jpeg';
 import voiceSecretaryImg from '@/assets/projects/voice-secretary.png';
+import bitToBestContentImg from '@/assets/projects/bittobest-content-system.jpeg';
 
 import hashPlusFullstack from '@/assets/certificates/hash-plus-fullstack.jpg';
 import hashPlusAI from '@/assets/certificates/hash-plus-ai.jpg';
@@ -80,6 +81,21 @@ export type Project = {
 };
 
 export const projects: Project[] = [
+  {
+    id: 'bittobest-content-system',
+    file: 'bittobest_content_system.xlsx',
+    title: {
+      en: 'BitToBest Content Management System | Microsoft Excel',
+      ar: 'نظام إدارة محتوى منصة بِت | Microsoft Excel',
+    },
+    description: {
+      en: 'I designed and developed an integrated content management system for the BitToBest social media team using Microsoft Excel, built to organize workflow and connect planning with execution and follow-up. The system covers task and post management — documenting content, distributing responsibilities, and tracking execution status — an interactive dashboard for monitoring completion and team performance, and weekly and monthly reports that measure progress and analyze performance. The result: a unified system that provides clear visibility into the workflow, organizes responsibilities, and reduces reliance on manual follow-up.',
+      ar: 'صممت وطوّرت نظامًا متكاملًا لإدارة محتوى فريق السوشيال ميديا في منصة بِت | BitToBest باستخدام Microsoft Excel، بهدف تنظيم سير العمل وربط التخطيط بالتنفيذ والمتابعة. يتضمن النظام إدارة المهام والمنشورات عبر توثيق المحتوى وتوزيع المسؤوليات وتتبع حالة التنفيذ، ولوحة مؤشرات تفاعلية لمتابعة الإنجاز وأداء الفريق، وتقارير تقدم ملخصات أسبوعية وشهرية لقياس التقدم وتحليل الأداء. النتيجة: نظام موحّد يوفر رؤية واضحة لسير العمل، وينظم المسؤوليات، ويقلل الاعتماد على المتابعة اليدوية.',
+    },
+    image: bitToBestContentImg,
+    github: 'https://github.com/engraghad20/-Microsoft-Excel.git',
+    stack: ['Microsoft Excel', 'Interactive Dashboard', 'Workflow Automation', 'Data Analysis', 'Reporting'],
+  },
   {
     id: 'voice-secretary',
     file: 'voice_secretary.ts',
