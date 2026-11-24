@@ -57,10 +57,9 @@ const ReadmeView = () => {
         {lang === 'ar' ? 'متاحة للفرص الجديدة' : 'Open to opportunities'}
       </div>
 
-      <h1 className="text-[2rem] font-bold leading-[1.15] tracking-tight md:text-[3rem]">
-        <span className="bg-gradient-to-br from-foreground via-foreground to-foreground/60 bg-clip-text text-transparent">
-          {pick(profile.name, lang)}
-        </span>
+      <h1 className="text-[2.4rem] font-semibold leading-[1.02] tracking-[-0.035em] text-foreground md:text-[4rem]">
+        {pick(profile.name, lang)}
+        <span className="text-accent">.</span>
       </h1>
 
       <p className="mt-3 min-h-[1.6em] font-mono text-sm text-accent md:text-base">
@@ -115,17 +114,13 @@ const ReadmeView = () => {
 
       <hr className="my-12 border-border/60" />
 
-      <dl className="grid grid-cols-3 gap-2.5 sm:gap-4">
+      <dl className="grid grid-cols-3 divide-x divide-border/60 border-y border-border/60 rtl:divide-x-reverse">
         {stats.map((s) => (
-          <div
-            key={s.label}
-            className="glass-panel relative overflow-hidden rounded-xl px-4 py-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/40"
-          >
-            <span aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent/70 to-transparent" />
-            <dd className="text-gradient text-[28px] font-bold leading-none tabular-nums tracking-tight">
+          <div key={s.label} className="px-3 py-6 first:ps-0 sm:px-6">
+            <dd className="text-[2.25rem] font-semibold leading-none tabular-nums tracking-[-0.04em] text-foreground md:text-[3rem]">
               {s.value}
             </dd>
-            <dt className="mt-2 truncate font-mono text-[9.5px] uppercase tracking-[0.08em] sm:text-[10.5px] sm:tracking-[0.16em] text-muted-foreground">
+            <dt className="mt-3 font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground sm:text-[11px]">
               {s.label}
             </dt>
           </div>
