@@ -83,12 +83,12 @@ const Shell = () => {
       <MenuBar context={`workspace / ${active.label}`} />
 
       {/* Desktop stage */}
-      <div className="relative flex min-h-0 flex-1 flex-col px-0 pb-[calc(4.25rem+env(safe-area-inset-bottom))] pt-0 sm:px-4 sm:pb-20 sm:pt-4 lg:px-8 lg:pt-6">
+      <div className="relative flex min-h-0 flex-1 flex-col px-2.5 pb-[calc(5.25rem+env(safe-area-inset-bottom))] pt-2.5 sm:px-4 sm:pb-20 sm:pt-4 lg:px-8 lg:pt-6">
         <motion.section
           initial={reduced ? false : { opacity: 0, y: 14, scale: 0.985 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ type: 'spring', stiffness: 210, damping: 26 }}
-          className="os-window relative flex min-h-0 flex-1 overflow-hidden rounded-none sm:rounded-2xl"
+          className="os-window relative flex min-h-0 flex-1 overflow-hidden rounded-2xl"
           aria-label={language === 'ar' ? 'نافذة مساحة العمل' : 'Workspace window'}
         >
           {/* Sidebar */}

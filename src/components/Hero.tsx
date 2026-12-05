@@ -9,7 +9,7 @@ const Hero = () => {
   } = useLanguage();
   const socialLinks = [{
     icon: Linkedin,
-    href: 'https://www.linkedin.com/in/raghad-alshawafy/',
+    href: 'https://www.linkedin.com/in/raghad-alshawafy',
     label: 'LinkedIn'
   }, {
     icon: Github,

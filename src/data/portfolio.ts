@@ -40,7 +40,7 @@ export const profile = {
   } as Bi,
   email: 'raghad.alshawafy2023@icloud.com',
   phone: '0554068066',
-  linkedin: 'https://www.linkedin.com/in/raghad-alshawafy/',
+  linkedin: 'https://www.linkedin.com/in/raghad-alshawafy',
   github: 'https://github.com/engraghad20',
   x: 'https://x.com/engraghad02',
   cvPdf: '/cv/Raghad_Alshawafy_CV.pdf',
