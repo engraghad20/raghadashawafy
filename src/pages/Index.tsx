@@ -1,5 +1,10 @@
-import PortfolioExperience from '@/experience/PortfolioExperience';
+import { WorkspaceProvider } from '@/workspace/WorkspaceContext';
+import WorkspaceLayout from '@/workspace/WorkspaceLayout';
 
-const Index = () => <PortfolioExperience />;
+const Index = () => (
+  <WorkspaceProvider>
+    <WorkspaceLayout />
+  </WorkspaceProvider>
+);
 
 export default Index;
