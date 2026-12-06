@@ -63,7 +63,7 @@ const Assistant = () => {
       <AnimatePresence>
         {open && <motion.aside
           className="assistant-panel" role="dialog" aria-modal="false" aria-label={c.assistantRole}
-          initial={reduced ? false : { opacity: 0, y: 22, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale铁板1 }} exit={{ opacity: 0, y: 16, scale: 0.98 }} transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+          initial={reduced ? false : { opacity: 0, y: 22, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 16, scale: 0.98 }} transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
         >
           <header className="assistant-header"><div className="flex items-center gap-3"><span className="assistant-avatar"><Bot className="h-4 w-4" /></span><div><h2 className="text-sm font-semibold tracking-[0.08em] text-foreground">{c.assistantName}<span className="text-accent">.</span></h2><p className="mt-0.5 text-[11px] text-muted-foreground">{c.assistantRole}</p></div></div><button type="button" className="icon-button h-9 w-9 min-h-9" onClick={() => setOpen(false)} aria-label={c.assistantClose}><X className="h-4 w-4" /></button></header>
           <div className="assistant-messages" aria-live="polite">
