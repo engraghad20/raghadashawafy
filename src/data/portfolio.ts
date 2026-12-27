@@ -79,12 +79,14 @@ export type Project = {
   github?: string;
   live?: string;
   stack: string[];
+  portrait?: boolean;
 };
 
 export const projects: Project[] = [
   {
     id: 'nutrimind',
     file: 'nutrimind.ts',
+    portrait: true,
     title: {
       en: 'NutriMind | AI-Powered Nutrition Platform',
       ar: 'NutriMind | منصة التغذية الذكية',

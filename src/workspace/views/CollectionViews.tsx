@@ -31,8 +31,8 @@ export const ProjectsView = () => {
       <div className="mt-10 grid gap-5 sm:grid-cols-2">
         {projects.map((p) => (
           <button key={p.id} type="button" onClick={() => openTab(projectTab(p.id))} className={cardCls}>
-            <div className="aspect-video overflow-hidden bg-secondary/30">
-              <img src={p.image} alt={pick(p.title, lang)} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+            <div className={`overflow-hidden bg-secondary/30 ${p.portrait ? 'aspect-[4/5]' : 'aspect-video'}`}>
+              <img src={p.image} alt={pick(p.title, lang)} loading="lazy" className={`h-full w-full transition-transform duration-500 group-hover:scale-[1.03] ${p.portrait ? 'object-contain' : 'object-cover'}`} />
             </div>
             <div className="flex flex-1 flex-col p-4">
               <h3 className="flex items-start justify-between gap-2 text-[15px] font-medium leading-snug text-foreground">

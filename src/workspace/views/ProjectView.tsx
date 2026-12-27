@@ -61,18 +61,28 @@ const ProjectView = ({ id }: { id: string }) => {
       <hr className="my-10 border-border/60" />
 
       <SectionLabel>{t('ws.gallery')}</SectionLabel>
-      <figure className="overflow-hidden rounded-xl border border-border/70 bg-card/40">
-        <div className="aspect-video">
+      <figure className={`overflow-hidden rounded-xl border border-border/70 bg-card/40 ${project.portrait ? 'px-6 py-8' : ''}`}>
+        {project.portrait ? (
           <img
             src={project.image}
             alt={pick(project.title, lang)}
             loading="lazy"
             decoding="async"
-            width={1280}
-            height={720}
-            className="h-full w-full object-cover"
+            className="mx-auto h-auto w-full max-w-[460px] rounded-lg"
           />
-        </div>
+        ) : (
+          <div className="aspect-video">
+            <img
+              src={project.image}
+              alt={pick(project.title, lang)}
+              loading="lazy"
+              decoding="async"
+              width={1280}
+              height={720}
+              className="h-full w-full object-cover"
+            />
+          </div>
+        )}
       </figure>
 
       {(project.github || project.live) && (
