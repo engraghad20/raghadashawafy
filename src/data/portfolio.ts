@@ -13,6 +13,8 @@ import goldenSmileImg from '@/assets/projects/golden-smile-companion.jpeg';
 import voiceSecretaryImg from '@/assets/projects/voice-secretary.png';
 import bitToBestContentImg from '@/assets/projects/bittobest-content-system.jpeg';
 import nutriMindImg from '@/assets/projects/nutrimind-health-showcase.jpeg.asset.json';
+import cvPdfAsset from '@/assets/cv/resume-dec28.pdf.asset.json';
+import cvImageAsset from '@/assets/cv/resume-dec28.jpg.asset.json';
 
 import hashPlusFullstack from '@/assets/certificates/hash-plus-fullstack.jpg';
 import hashPlusAI from '@/assets/certificates/hash-plus-ai.jpg';
@@ -44,8 +46,8 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/raghad-alshawafy/',
   github: 'https://github.com/engraghad20',
   x: 'https://x.com/engraghad02',
-  cvPdf: '/cv/Raghad_Alshawafy_CV.pdf',
-  cvImage: '/cv/Raghad_Alshawafy_CV.jpg',
+  cvPdf: cvPdfAsset.url,
+  cvImage: cvImageAsset.url,
 };
 
 export const aboutParagraphs: Bi[] = [
