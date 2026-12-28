@@ -3,7 +3,7 @@ import { certificates, pick, projects, skillFiles, softSkills, type Lang } from 
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useWorkspace } from '../WorkspaceContext';
 import { certTab, projectTab, skillTab } from '../tabs';
-import { Chip, SectionLabel, Surface } from './primitives';
+import { Chip, PortraitArtwork, SectionLabel, Surface } from './primitives';
 
 const Header = ({ path, title, sub }: { path: string; title: string; sub: string }) => (
   <>
@@ -31,8 +31,10 @@ export const ProjectsView = () => {
       <div className="mt-10 grid gap-5 sm:grid-cols-2">
         {projects.map((p) => (
           <button key={p.id} type="button" onClick={() => openTab(projectTab(p.id))} className={cardCls}>
-            <div className={`overflow-hidden bg-secondary/30 ${p.portrait ? 'aspect-[4/5]' : 'aspect-video'}`}>
-              <img src={p.image} alt={pick(p.title, lang)} loading="lazy" className={`h-full w-full transition-transform duration-500 group-hover:scale-[1.03] ${p.portrait ? 'object-contain' : 'object-cover'}`} />
+            <div className="aspect-video overflow-hidden bg-secondary/30">
+              {p.portrait ? <PortraitArtwork src={p.image} alt={pick(p.title, lang)} /> : (
+                <img src={p.image} alt={pick(p.title, lang)} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+              )}
             </div>
             <div className="flex flex-1 flex-col p-4">
               <h3 className="flex items-start justify-between gap-2 text-[15px] font-medium leading-snug text-foreground">

@@ -12,7 +12,7 @@ import muyassirAIImg from '@/assets/projects/muyassir-ai.png';
 import goldenSmileImg from '@/assets/projects/golden-smile-companion.jpeg';
 import voiceSecretaryImg from '@/assets/projects/voice-secretary.png';
 import bitToBestContentImg from '@/assets/projects/bittobest-content-system.jpeg';
-import nutriMindImg from '@/assets/projects/nutrimind.jpeg.asset.json';
+import nutriMindImg from '@/assets/projects/nutrimind-health-showcase.jpeg.asset.json';
 
 import hashPlusFullstack from '@/assets/certificates/hash-plus-fullstack.jpg';
 import hashPlusAI from '@/assets/certificates/hash-plus-ai.jpg';

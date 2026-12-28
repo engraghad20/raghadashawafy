@@ -5,7 +5,7 @@ import { profile, projects, pick, type Lang } from '@/data/portfolio';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useWorkspace } from '../WorkspaceContext';
 import { aboutTab, projectTab, terminalTab } from '../tabs';
-import { Chip, SectionLabel, Surface } from './primitives';
+import { Chip, PortraitArtwork, SectionLabel, Surface } from './primitives';
 import { downloadCV } from '@/lib/downloadCV';
 
 const useTyped = (text: string) => {
@@ -143,8 +143,10 @@ const ReadmeView = () => {
             transition={{ duration: 0.5, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
             className="glass-panel group relative overflow-hidden rounded-2xl text-start transition-all duration-300 hover:-translate-y-1 hover:border-accent/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
-            <div className={`relative overflow-hidden ${p.portrait ? 'aspect-[4/5] bg-secondary/30' : 'aspect-[16/9]'}`}>
-              <img src={p.image} alt="" loading="lazy" className={`h-full w-full transition-transform duration-700 group-hover:scale-105 ${p.portrait ? 'object-contain' : 'object-cover'}`} />
+            <div className="relative aspect-video overflow-hidden">
+              {p.portrait ? <PortraitArtwork src={p.image} alt="" /> : (
+                <img src={p.image} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+              )}
               {!p.portrait && (
                 <div className="absolute inset-0 bg-gradient-to-t from-background via-background/30 to-transparent" />
               )}
