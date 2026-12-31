@@ -70,7 +70,7 @@ const ProjectView = ({ id }: { id: string }) => {
             decoding="async"
             width={1280}
             height={720}
-            className="h-full w-full object-cover"
+            className={`h-full w-full ${project.imageFit === 'contain' ? 'object-contain' : 'object-cover'}`}
           />
         </div>
       </figure>

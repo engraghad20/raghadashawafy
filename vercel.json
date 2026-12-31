@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/__l5e/assets-v1/:path*", "destination": "https://raghadashawafy.lovable.app/__l5e/assets-v1/:path*" },
+    { "source": "/((?!__l5e/assets-v1/).*)", "destination": "/index.html" }
+  ]
+}

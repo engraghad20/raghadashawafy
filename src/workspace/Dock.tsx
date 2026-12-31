@@ -60,6 +60,7 @@ const Dock = memo(() => {
               onFocus={() => setHovered(item.key)}
               onBlur={() => setHovered(null)}
               aria-current={active ? 'page' : undefined}
+              aria-label={item.label[language === 'ar' ? 'ar' : 'en']}
               animate={{ scale: scaleFor(i) }}
               transition={{ type: 'spring', stiffness: 420, damping: 28 }}
               style={{ originY: 1 }}

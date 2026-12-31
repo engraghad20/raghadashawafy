@@ -32,7 +32,7 @@ export const ProjectsView = () => {
         {projects.map((p) => (
           <button key={p.id} type="button" onClick={() => openTab(projectTab(p.id))} className={cardCls}>
             <div className="aspect-video overflow-hidden bg-secondary/30">
-              <img src={p.image} alt={pick(p.title, lang)} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+              <img src={p.image} alt={pick(p.title, lang)} loading="lazy" className={`h-full w-full ${p.imageFit === 'contain' ? 'object-contain' : 'object-cover'} transition-transform duration-500 group-hover:scale-[1.03]`} />
             </div>
             <div className="flex flex-1 flex-col p-4">
               <h3 className="flex items-start justify-between gap-2 text-[15px] font-medium leading-snug text-foreground">

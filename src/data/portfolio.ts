@@ -12,6 +12,11 @@ import muyassirAIImg from '@/assets/projects/muyassir-ai.png';
 import goldenSmileImg from '@/assets/projects/golden-smile-companion.jpeg';
 import voiceSecretaryImg from '@/assets/projects/voice-secretary.png';
 import bitToBestContentImg from '@/assets/projects/bittobest-content-system.jpeg';
+import nutriMindImage from '@/assets/projects/nutrimind.webp.asset.json';
+import resumePdf from '@/assets/cv/resume.pdf.asset.json';
+import resumePage1 from '@/assets/cv/resume-page-1.png.asset.json';
+import resumePage2 from '@/assets/cv/resume-page-2.png.asset.json';
+import resumePage3 from '@/assets/cv/resume-page-3.png.asset.json';
 
 import hashPlusFullstack from '@/assets/certificates/hash-plus-fullstack.jpg';
 import hashPlusAI from '@/assets/certificates/hash-plus-ai.jpg';
@@ -43,8 +48,9 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/raghad-alshawafy/',
   github: 'https://github.com/engraghad20',
   x: 'https://x.com/engraghad02',
-  cvPdf: '/cv/Raghad_Alshawafy_CV.pdf',
-  cvImage: '/cv/Raghad_Alshawafy_CV.jpg',
+  cvPdf: resumePdf.url,
+  cvImage: resumePage1.url,
+  cvImages: [resumePage1.url, resumePage2.url, resumePage3.url],
 };
 
 export const aboutParagraphs: Bi[] = [
@@ -75,12 +81,26 @@ export type Project = {
   title: Bi;
   description: Bi;
   image: string;
+  imageFit?: 'contain';
   github?: string;
   live?: string;
   stack: string[];
 };
 
 export const projects: Project[] = [
+  {
+    id: 'nutrimind',
+    file: 'nutrimind.ts',
+    title: { en: 'NutriMind', ar: 'NutriMind' },
+    description: {
+      en: 'NutriMind is an AI-powered intelligent nutrition and fitness platform that provides personalized nutrition recommendations, smart meal planning, calorie tracking, and food analysis to help users achieve their health and fitness goals.',
+      ar: 'NutriMind منصة ذكية مدعومة بالذكاء الاصطناعي، تقدم تغذية مخصصة، وتخطيطاً ذكياً للوجبات، وحساباً للسعرات، وتحليلاً للأطعمة لمساعدتك على تحقيق أهدافك الصحية والرياضية.',
+    },
+    image: nutriMindImage.url,
+    imageFit: 'contain',
+    github: 'https://github.com/engraghad20/NutriMind',
+    stack: ['AI Nutrition Technology', 'HealthTech', 'Digital Wellness'],
+  },
   {
     id: 'bittobest-content-system',
     file: 'bittobest_content_system.xlsx',
