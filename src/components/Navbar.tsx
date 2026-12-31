@@ -105,7 +105,7 @@ const Navbar = () => {
             scale: 0.98
           }}>
               <Download className="w-4 h-4" />
-              {t('nav.downloadCV')}
+              Download CV
             </motion.button>
 
             {/* Mobile Menu Button */}
@@ -155,7 +155,7 @@ const Navbar = () => {
             delay: 0.3
           }}>
                 <Download className="w-4 h-4" />
-                {t('nav.downloadCV')}
+                Download CV
               </motion.button>
             </div>
           </motion.div>}

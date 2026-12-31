@@ -6,7 +6,7 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { useWorkspace } from '../WorkspaceContext';
 import { aboutTab, projectTab, terminalTab } from '../tabs';
 import { Chip, SectionLabel, Surface } from './primitives';
-import { downloadCV, downloadCVPage } from '@/lib/downloadCV';
+import { downloadCV } from '@/lib/downloadCV';
 
 const useTyped = (text: string) => {
   const reduced = useMemo(
@@ -37,13 +37,12 @@ const ReadmeView = () => {
   const { openTab } = useWorkspace();
   const role = pick(profile.role, lang);
   const typed = useTyped(role);
-  const [showCVPages, setShowCVPages] = useState(false);
   const [downloadError, setDownloadError] = useState(false);
   const [downloading, setDownloading] = useState(false);
-  const saveCV = async (page?: number) => {
+  const saveCV = async () => {
     setDownloadError(false);
     setDownloading(true);
-    try { await (page ? downloadCVPage(page) : downloadCV()); }
+    try { await downloadCV(); }
     catch { setDownloadError(true); }
     finally { setDownloading(false); }
   };
@@ -109,27 +108,9 @@ const ReadmeView = () => {
           className="inline-flex items-center gap-2 rounded-lg px-3 py-2.5 text-sm text-muted-foreground transition-colors duration-200 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           <Download className="h-4 w-4" aria-hidden />
-          {lang === 'ar' ? 'تحميل PDF' : 'Download PDF'}
-        </button>
-        <button
-          type="button"
-          onClick={() => setShowCVPages(!showCVPages)}
-          aria-expanded={showCVPages}
-          aria-controls="cv-png-pages"
-          className="inline-flex min-h-12 items-center gap-2 rounded-lg px-3 py-2.5 text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-        >
-          <Download className="h-4 w-4" aria-hidden />
-          {lang === 'ar' ? 'تحميل PNG' : 'Download PNG'}
+          Download CV
         </button>
       </div>
-      {showCVPages && (
-        <div id="cv-png-pages" className="mt-4 rounded-xl border border-border/60 p-4">
-          <p className="text-sm text-muted-foreground">{lang === 'ar' ? 'كل صفحة صورة مستقلة عالية الدقة. الروابط تعمل في PDF فقط.' : 'Each page is a separate high-resolution image. Clickable links are preserved in the PDF only.'}</p>
-          <div className="mt-3 flex flex-wrap gap-2">
-            {profile.cvImages.map((_, i) => <button key={i} type="button" disabled={downloading} onClick={() => saveCV(i + 1)} className="min-h-12 rounded-lg border border-border px-4 text-sm text-foreground transition-colors hover:border-accent/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50">{lang === 'ar' ? `PNG · الصفحة ${i + 1}` : `PNG · Page ${i + 1}`}</button>)}
-          </div>
-        </div>
-      )}
       {downloadError && <p role="alert" className="mt-3 text-sm text-destructive">{lang === 'ar' ? 'تعذر التحميل. حاولي مرة أخرى.' : 'Download failed. Please try again.'}</p>}
 
       <div className="marquee-mask -mx-6 mt-10 overflow-hidden md:-mx-12" aria-hidden>

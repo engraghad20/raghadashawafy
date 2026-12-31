@@ -2,9 +2,10 @@ import { useEffect, useMemo, useState } from 'react';
 import { CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@/components/ui/command';
 import { useWorkspace } from './WorkspaceContext';
 import { aboutTab, buildSearchIndex, leadershipTab, fuzzyScore, readmeTab, terminalTab } from './tabs';
-import { profile, type Lang } from '@/data/portfolio';
+import { type Lang } from '@/data/portfolio';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useTheme } from '@/contexts/ThemeContext';
+import { downloadCV } from '@/lib/downloadCV';
 
 const CommandPalette = () => {
   const { paletteOpen, setPaletteOpen, openTab } = useWorkspace();
@@ -84,9 +85,9 @@ const CommandPalette = () => {
           </CommandItem>
           <CommandItem
             value="cmd-resume"
-            onSelect={() => go(() => window.open(profile.cvPdf, '_blank', 'noopener'))}
+            onSelect={() => go(() => { downloadCV().catch(() => window.alert(language === 'ar' ? 'تعذر التحميل. حاولي مرة أخرى.' : 'Download failed. Please try again.')); })}
           >
-            {t('nav.downloadCV')}
+            Download CV
           </CommandItem>
           <CommandItem value="cmd-theme" onSelect={() => go(toggleTheme)}>
             {t('ws.toggleTheme')}

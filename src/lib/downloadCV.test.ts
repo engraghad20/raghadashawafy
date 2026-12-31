@@ -12,13 +12,15 @@ beforeEach(() => {
 });
 afterEach(() => { vi.restoreAllMocks(); vi.unstubAllGlobals(); vi.useRealTimers(); });
 
-it('downloads the original PDF only, without converting its content', async () => {
+it('one action downloads the original PDF and all three sequential PNG pages', async () => {
   await downloadCV();
-  expect(fetch).toHaveBeenCalledTimes(1);
+  expect(fetch).toHaveBeenCalledTimes(4);
   expect(fetch).toHaveBeenCalledWith('/original.pdf');
-  expect(HTMLAnchorElement.prototype.click).toHaveBeenCalledTimes(1);
+  expect(HTMLAnchorElement.prototype.click).toHaveBeenCalledTimes(4);
   const anchor = vi.mocked(HTMLAnchorElement.prototype.click).mock.instances[0] as unknown as HTMLAnchorElement;
   expect(anchor.download).toBe('Raghad_Mohammed_Alshawafy_CV.pdf');
+  const anchors = vi.mocked(HTMLAnchorElement.prototype.click).mock.instances as unknown as HTMLAnchorElement[];
+  expect(anchors.map((a) => a.download)).toEqual(['Raghad_Mohammed_Alshawafy_CV.pdf', ...[1, 2, 3].map((n) => `Raghad_Mohammed_Alshawafy_CV_page_${n}.png`)]);
 });
 
 it.each([1, 2, 3])('downloads PNG page %i as an individual image', async (page) => {
