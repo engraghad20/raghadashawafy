@@ -3,7 +3,6 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, Sun, Moon, Globe, Download } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useTheme } from '@/contexts/ThemeContext';
-import { downloadCV } from '@/lib/downloadCV';
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -43,7 +42,22 @@ const Navbar = () => {
     key: 'nav.contact',
     href: '#contact'
   }];
-  const handleDownloadCV = downloadCV;
+  const handleDownloadCV = () => {
+    const files = [
+      { href: '/cv/Raghad_Alshawafy_CV.pdf', name: 'Raghad_Mohammed_Alshawafy_CV.pdf' },
+      { href: '/cv/Raghad_Alshawafy_CV.jpg', name: 'Raghad_Mohammed_Alshawafy_CV.jpg' },
+    ];
+    files.forEach((file, idx) => {
+      setTimeout(() => {
+        const link = document.createElement('a');
+        link.href = file.href;
+        link.download = file.name;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      }, idx * 400);
+    });
+  };
   return <motion.nav initial={{
     y: -100
   }} animate={{

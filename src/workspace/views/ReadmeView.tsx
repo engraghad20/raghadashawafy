@@ -5,7 +5,7 @@ import { profile, projects, pick, type Lang } from '@/data/portfolio';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useWorkspace } from '../WorkspaceContext';
 import { aboutTab, projectTab, terminalTab } from '../tabs';
-import { Chip, PortraitArtwork, SectionLabel, Surface } from './primitives';
+import { Chip, SectionLabel, Surface } from './primitives';
 import { downloadCV } from '@/lib/downloadCV';
 
 const useTyped = (text: string) => {
@@ -143,13 +143,9 @@ const ReadmeView = () => {
             transition={{ duration: 0.5, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
             className="glass-panel group relative overflow-hidden rounded-2xl text-start transition-all duration-300 hover:-translate-y-1 hover:border-accent/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
-            <div className="relative aspect-video overflow-hidden">
-              {p.portrait ? <PortraitArtwork src={p.image} alt="" /> : (
-                <img src={p.image} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
-              )}
-              {!p.portrait && (
-                <div className="absolute inset-0 bg-gradient-to-t from-background via-background/30 to-transparent" />
-              )}
+            <div className="relative aspect-[16/9] overflow-hidden">
+              <img src={p.image} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+              <div className="absolute inset-0 bg-gradient-to-t from-background via-background/30 to-transparent" />
               <span className="absolute start-3 top-3 rounded-full border border-accent/40 bg-background/70 px-2.5 py-0.5 font-mono text-[11px] text-accent backdrop-blur">
                 {String(i + 1).padStart(2, '0')}
               </span>

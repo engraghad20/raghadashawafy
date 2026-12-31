@@ -23,11 +23,3 @@ export const Chip = ({ children }: { children: React.ReactNode }) => (
     {children}
   </span>
 );
-
-export const PortraitArtwork = ({ src, alt }: { src: string; alt: string }) => (
-  <div className="relative h-full w-full overflow-hidden bg-secondary/30">
-    <img src={src} alt="" aria-hidden loading="lazy" className="absolute inset-0 h-full w-full scale-110 object-cover opacity-50 blur-xl" />
-    <div className="absolute inset-0 bg-background/20" aria-hidden />
-    <img src={src} alt={alt} loading="lazy" decoding="async" className="relative h-full w-full object-contain p-2 sm:p-3" />
-  </div>
-);

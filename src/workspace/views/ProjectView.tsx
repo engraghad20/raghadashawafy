@@ -1,7 +1,7 @@
 import { ExternalLink, Github } from 'lucide-react';
 import { pick, projects, type Lang } from '@/data/portfolio';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { Chip, PortraitArtwork, SectionLabel, Surface } from './primitives';
+import { Chip, SectionLabel, Surface } from './primitives';
 
 const ProjectView = ({ id }: { id: string }) => {
   const { t, language } = useLanguage();
@@ -62,23 +62,17 @@ const ProjectView = ({ id }: { id: string }) => {
 
       <SectionLabel>{t('ws.gallery')}</SectionLabel>
       <figure className="overflow-hidden rounded-xl border border-border/70 bg-card/40">
-        {project.portrait ? (
-          <div className="aspect-video">
-            <PortraitArtwork src={project.image} alt={pick(project.title, lang)} />
-          </div>
-        ) : (
-          <div className="aspect-video">
-            <img
-              src={project.image}
-              alt={pick(project.title, lang)}
-              loading="lazy"
-              decoding="async"
-              width={1280}
-              height={720}
-              className="h-full w-full object-cover"
-            />
-          </div>
-        )}
+        <div className="aspect-video">
+          <img
+            src={project.image}
+            alt={pick(project.title, lang)}
+            loading="lazy"
+            decoding="async"
+            width={1280}
+            height={720}
+            className="h-full w-full object-cover"
+          />
+        </div>
       </figure>
 
       {(project.github || project.live) && (

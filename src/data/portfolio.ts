@@ -12,9 +12,6 @@ import muyassirAIImg from '@/assets/projects/muyassir-ai.png';
 import goldenSmileImg from '@/assets/projects/golden-smile-companion.jpeg';
 import voiceSecretaryImg from '@/assets/projects/voice-secretary.png';
 import bitToBestContentImg from '@/assets/projects/bittobest-content-system.jpeg';
-import nutriMindImg from '@/assets/projects/nutrimind-health-showcase.jpeg.asset.json';
-import cvPdfAsset from '@/assets/cv/resume-dec28.pdf.asset.json';
-import cvImageAsset from '@/assets/cv/resume-dec28.jpg.asset.json';
 
 import hashPlusFullstack from '@/assets/certificates/hash-plus-fullstack.jpg';
 import hashPlusAI from '@/assets/certificates/hash-plus-ai.jpg';
@@ -46,8 +43,8 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/raghad-alshawafy/',
   github: 'https://github.com/engraghad20',
   x: 'https://x.com/engraghad02',
-  cvPdf: cvPdfAsset.url,
-  cvImage: cvImageAsset.url,
+  cvPdf: '/cv/Raghad_Alshawafy_CV.pdf',
+  cvImage: '/cv/Raghad_Alshawafy_CV.jpg',
 };
 
 export const aboutParagraphs: Bi[] = [
@@ -81,26 +78,9 @@ export type Project = {
   github?: string;
   live?: string;
   stack: string[];
-  portrait?: boolean;
 };
 
 export const projects: Project[] = [
-  {
-    id: 'nutrimind',
-    file: 'nutrimind.ts',
-    portrait: true,
-    title: {
-      en: 'NutriMind | AI-Powered Nutrition Platform',
-      ar: 'NutriMind | منصة التغذية الذكية',
-    },
-    description: {
-      en: 'NutriMind is an AI-powered platform that brings personalized nutrition, smart meal planning, calorie calculation, and food analysis together in one experience. It helps users make informed dietary choices and plan meals that align with their health and fitness goals.',
-      ar: 'NutriMind منصة ذكية مدعومة بالذكاء الاصطناعي، تجمع التغذية المخصصة، والتخطيط الذكي للوجبات، وحساب السعرات الحرارية، وتحليل الأطعمة في تجربة موحّدة. تساعد المستخدمين على اتخاذ خيارات غذائية واعية وتنظيم وجبات تتناسب مع أهدافهم الصحية والرياضية.',
-    },
-    image: nutriMindImg.url,
-    live: 'https://nutri-mind-dun.vercel.app/',
-    stack: ['AI', 'Personalized Nutrition', 'Smart Meal Planning', 'Calorie Calculation', 'Food Analysis'],
-  },
   {
     id: 'bittobest-content-system',
     file: 'bittobest_content_system.xlsx',
