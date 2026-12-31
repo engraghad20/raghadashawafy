@@ -4,7 +4,6 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { useWorkspace } from '../WorkspaceContext';
 import { certTab, projectTab, skillTab } from '../tabs';
 import { Chip, SectionLabel, Surface } from './primitives';
-import { ProjectSummary } from './ProjectSummary';
 
 const Header = ({ path, title, sub }: { path: string; title: string; sub: string }) => (
   <>
@@ -31,20 +30,21 @@ export const ProjectsView = () => {
       />
       <div className="mt-10 grid gap-5 sm:grid-cols-2">
         {projects.map((p) => (
-          <article key={p.id} aria-label={pick(p.title, lang)} className={cardCls}>
-            <button type="button" aria-label={pick(p.title, lang)} onClick={() => openTab(projectTab(p.id))} className="aspect-video overflow-hidden bg-secondary/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring">
+          <button key={p.id} type="button" onClick={() => openTab(projectTab(p.id))} className={cardCls}>
+            <div className="aspect-video overflow-hidden bg-secondary/30">
               <img src={p.image} alt={pick(p.title, lang)} loading="lazy" className={`h-full w-full ${p.imageFit === 'contain' ? 'object-contain' : 'object-cover'} transition-transform duration-500 group-hover:scale-[1.03]`} />
-            </button>
+            </div>
             <div className="flex flex-1 flex-col p-4">
-              <h3 className="text-[15px] font-medium leading-snug text-foreground">
-                <button type="button" onClick={() => openTab(projectTab(p.id))} className="flex w-full items-start justify-between gap-2 text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+              <h3 className="flex items-start justify-between gap-2 text-[15px] font-medium leading-snug text-foreground">
                 {pick(p.title, lang)}
                 <ArrowUpRight className="h-4 w-4 shrink-0 text-muted-foreground transition-colors group-hover:text-accent rtl:-scale-x-100" aria-hidden />
-                </button>
               </h3>
-              <ProjectSummary project={p} lang={lang} />
+              <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted-foreground">{pick(p.description, lang)}</p>
+              <div className="mt-auto flex flex-wrap gap-1.5 pt-4">
+                {p.stack.slice(0, 3).map((s) => <Chip key={s}>{s}</Chip>)}
+              </div>
             </div>
-          </article>
+          </button>
         ))}
       </div>
     </Surface>
