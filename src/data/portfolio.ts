@@ -91,7 +91,10 @@ export const projects: Project[] = [
   {
     id: 'nutrimind',
     file: 'nutrimind.ts',
-    title: { en: 'NutriMind', ar: 'NutriMind' },
+    title: {
+      en: 'NutriMind | AI-Powered Smart Nutrition Platform',
+      ar: 'NutriMind | منصة تغذية ذكية مدعومة بالذكاء الاصطناعي',
+    },
     description: {
       en: 'NutriMind is an AI-powered intelligent nutrition and fitness platform that provides personalized nutrition recommendations, smart meal planning, calorie tracking, and food analysis to help users achieve their health and fitness goals.',
       ar: 'NutriMind منصة ذكية مدعومة بالذكاء الاصطناعي، تقدم تغذية مخصصة، وتخطيطاً ذكياً للوجبات، وحساباً للسعرات، وتحليلاً للأطعمة لمساعدتك على تحقيق أهدافك الصحية والرياضية.',
