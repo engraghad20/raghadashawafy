@@ -4,7 +4,8 @@
 هذا المستودع يضم الكود المصدري لموقعي الشخصي الذي يستعرض رحلتي ومشاريعي في مجالات البرمجيات وعلوم البيانات.
 
 🔗 **تفضلوا بزيارة الموقع المباشر:**
-https://raghadashawafy.lovable.app
+[https://raghadashawafy.vercel.app/](https://raghadashawafy.vercel.app/)
+
 ---
 
 ### 🛠️ التقنيات المستخدمة في البناء:
@@ -19,4 +20,3 @@ https://raghadashawafy.lovable.app
 ---
 
 **شكراً لزيارتكم، وأسعد دائماً بتواصلكم المهني! ✨**
-https://github.com/engraghad20/raghadashawafy.git
