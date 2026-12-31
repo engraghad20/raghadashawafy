@@ -7,6 +7,7 @@ import { useWorkspace } from '../WorkspaceContext';
 import { aboutTab, projectTab, terminalTab } from '../tabs';
 import { Chip, SectionLabel, Surface } from './primitives';
 import { downloadCV } from '@/lib/downloadCV';
+import { ProjectSummary } from './ProjectSummary';
 
 const useTyped = (text: string) => {
   const reduced = useMemo(
@@ -144,33 +145,34 @@ const ReadmeView = () => {
       <SectionLabel>{t('ws.featured')}</SectionLabel>
       <div className="grid gap-4 sm:grid-cols-2">
         {projects.slice(0, 4).map((p, i) => (
-          <motion.button
+          <motion.article
             key={p.id}
-            type="button"
-            onClick={() => openTab(projectTab(p.id))}
+            aria-label={pick(p.title, lang)}
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-40px' }}
             transition={{ duration: 0.5, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
             className="glass-panel group relative overflow-hidden rounded-2xl text-start transition-all duration-300 hover:-translate-y-1 hover:border-accent/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
-            <div className="relative aspect-[16/9] overflow-hidden">
+            <button type="button" aria-label={pick(p.title, lang)} onClick={() => openTab(projectTab(p.id))} className="relative block w-full aspect-[16/9] overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring">
               <img src={p.image} alt="" loading="lazy" className={`h-full w-full ${p.imageFit === 'contain' ? 'object-contain bg-card' : 'object-cover'} transition-transform duration-700 group-hover:scale-105`} />
               {p.imageFit !== 'contain' && <div className="absolute inset-0 bg-gradient-to-t from-background via-background/30 to-transparent" />}
               <span className="absolute start-3 top-3 rounded-full border border-accent/40 bg-background/70 px-2.5 py-0.5 font-mono text-[11px] text-accent backdrop-blur">
                 {String(i + 1).padStart(2, '0')}
               </span>
-            </div>
-            <div className="flex items-start gap-3 p-4">
-              <span className="min-w-0">
-                <span className="block text-sm font-semibold leading-snug text-foreground">{pick(p.title, lang)}</span>
-                <span className="mt-1 block truncate font-mono text-[11px] text-muted-foreground">{p.stack.slice(0, 3).join(' · ')}</span>
-              </span>
-              <span className="ms-auto flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-border transition-colors duration-300 group-hover:border-accent group-hover:bg-accent group-hover:text-accent-foreground">
+            </button>
+            <div className="flex flex-col p-4">
+              <h3 className="text-sm font-semibold leading-snug text-foreground">
+                <button type="button" onClick={() => openTab(projectTab(p.id))} className="flex w-full items-start gap-3 text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                <span>{pick(p.title, lang)}</span>
+                <span className="ms-auto flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-border transition-colors duration-300 group-hover:border-accent group-hover:bg-accent group-hover:text-accent-foreground">
                 <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden />
-              </span>
+                </span>
+                </button>
+              </h3>
+              <ProjectSummary project={p} lang={lang} />
             </div>
-          </motion.button>
+          </motion.article>
         ))}
       </div>
 
