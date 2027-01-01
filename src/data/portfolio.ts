@@ -131,7 +131,7 @@ export const projects: Project[] = [
       ar: 'مساعد صوتي ذكي مبني بتقنية ElevenLabs يتفاعل مع المستخدم باللغة الطبيعية، ويعمل كسكرتير شخصي لاستقبال طلبات الاستشارات وتنظيم الحجوزات بطريقة تفاعلية وسلسة. يفهم العربية المنطوقة، ويلتقط بيانات المتصل والوقت المفضل، ويؤكد الموعد فورًا مع تنظيم الجدول — تجربة حجز صوتية كاملة متاحة على مدار الساعة دون أي تدخل يدوي.',
     },
     image: voiceSecretaryImg,
-    github: 'https://github.com/engraghad20/-.git',
+    github: 'https://github.com/engraghad20/smart-personal-secretary',
     stack: ['ElevenLabs', 'Voice AI', 'Conversational AI', 'NLP', 'Automation'],
   },
   {
